@@ -1,0 +1,13 @@
+# Fotogramas renderizados (se regeneran, ~1,4 GB)
+frames-demo/
+
+# Librerías (se instalan con: cd toon3d; npm install)
+node_modules/
+
+# El zip del kit es una copia de la carpeta kit-videos-adultoenapuros
+kit-videos-adultoenapuros.zip
+
+# Ajustes locales de Claude / sistema
+.claude/settings.local.json
+Thumbs.db
+desktop.ini

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Alex y Lucía · 3D arcilla</title>
+<style>html,body{margin:0;height:100%;background:#07070c;display:flex;align-items:center;justify-content:center}canvas{height:calc(100vh - 20px);aspect-ratio:9/16;border-radius:14px}</style>
+<script type="importmap">{"imports":{"three":"/toon3d/node_modules/three/build/three.module.js","three/addons/":"/toon3d/node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const W = 1080, H = 1920;
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H, false);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+// fondo degradado índigo (como los vídeos actuales)
+{ const c = document.createElement('canvas'); c.width = 4; c.height = 512; const g = c.getContext('2d');
+  const gr = g.createLinearGradient(0, 0, 0, 512); gr.addColorStop(0, '#0b0d22'); gr.addColorStop(.55, '#2a3170'); gr.addColorStop(1, '#151a3a');
+  g.fillStyle = gr; g.fillRect(0, 0, 4, 512); const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; scene.background = tx; }
+
+const camera = new THREE.PerspectiveCamera(26, W / H, .1, 100);
+camera.position.set(0, 3.1, 15.5); camera.lookAt(0, 3.0, 0);
+
+scene.add(new THREE.HemisphereLight('#c9d4ff', '#2a2340', 1.1));
+const key = new THREE.DirectionalLight('#fff3e0', 2.4); key.position.set(4, 8, 6); key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 6; key.shadow.camera.left = -5; key.shadow.camera.right = 5; key.shadow.camera.top = 6; key.shadow.camera.bottom = -2; key.shadow.bias = -0.0005;
+scene.add(key);
+const rim = new THREE.DirectionalLight('#7c8cff', 1.6); rim.position.set(-5, 5, -6); scene.add(rim);
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: .35 }));
+floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+
+const clay = (col, r = .82) => new THREE.MeshStandardMaterial({ color: col, roughness: r, metalness: 0 });
+const add = (parent, geo, mat, pos = [0, 0, 0], rot = [0, 0, 0], scl = [1, 1, 1]) => {
+  const m = new THREE.Mesh(geo, mat); m.position.set(...pos); m.rotation.set(...rot); m.scale.set(...scl);
+  m.castShadow = true; m.receiveShadow = true; parent.add(m); return m; };
+const cap = (r, l) => new THREE.CapsuleGeometry(r, l, 8, 24);
+const sph = (r) => new THREE.SphereGeometry(r, 40, 28);
+// brazo de A (hombro) a B (mano)
+function limb(parent, a, b, r, mat) {
+  const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), d = B.clone().sub(A), len = d.length();
+  const m = add(parent, cap(r, Math.max(.01, len - r * 0)), mat); m.position.copy(A.clone().add(B).multiplyScalar(.5));
+  m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); return m; }
+
+function person(o) {
+  const g = new THREE.Group(); const skin = clay(o.skin, .7), top = clay(o.top), pants = clay(o.pants), hair = clay(o.hair, .75);
+  // piernas y zapatillas
+  for (const s of [-1, 1]) {
+    add(g, cap(.2, .95), pants, [s * .24, .78, 0]);
+    add(g, new RoundedBoxGeometry(.38, .2, .62, 4, .09), clay(o.shoes, .6), [s * .26, .12, .1]);
+    add(g, new RoundedBoxGeometry(.4, .07, .64, 3, .03), clay('#f1f3f5', .6), [s * .26, .035, .1]);
+  }
+  // torso
+  add(g, cap(.56, .55), top, [0, 1.95, 0], [0, 0, 0], [1, 1, .78]);
+  add(g, cap(.2, .1), skin, [0, 2.55, 0]); // cuello
+  if (o.hood) { add(g, new THREE.TorusGeometry(.36, .13, 16, 40), clay(o.top), [0, 2.55, -.12], [Math.PI / 2.2, 0, 0]);
+    for (const s of [-1, 1]) add(g, cap(.025, .38), clay('#ffffff', .5), [s * .13, 2.25, .45], [.1, 0, 0]); }
+  if (o.knit) add(g, new THREE.TorusGeometry(.3, .08, 12, 32), clay(o.top), [0, 2.52, 0], [Math.PI / 2, 0, 0]);
+  // brazos
+  o.arms(g, top, skin);
+  // cabeza
+  const hd = new THREE.Group(); hd.position.set(0, 3.25, 0); hd.rotation.set(o.headTilt?.[0] || 0, o.headTilt?.[1] || 0, o.headTilt?.[2] || 0); g.add(hd);
+  add(hd, sph(.72), skin, [0, 0, 0], [0, 0, 0], [1, 1.04, .95]);
+  for (const s of [-1, 1]) add(hd, sph(.15), skin, [s * .7, -.02, 0], [0, 0, 0], [.6, 1, .8]);
+  add(hd, sph(.08), clay(o.skin, .6), [0, -.08, .7]); // nariz
+  for (const s of [-1, 1]) add(hd, sph(.12), new THREE.MeshStandardMaterial({ color: '#ff8a8a', roughness: 1, transparent: true, opacity: .45 }), [s * .4, -.2, .56], [0, 0, 0], [1, .55, .4]);
+  // ojos
+  const eyeR = o.eyesBig ? .13 : .105;
+  for (const s of [-1, 1]) { add(hd, sph(eyeR), clay('#1f1714', .35), [s * .25, .1, .63], [0, 0, 0], [1, o.eyesBig ? 1.25 : 1.05, .6]);
+    add(hd, sph(.035), new THREE.MeshBasicMaterial({ color: '#fff' }), [s * .25 + .04, .16, .7]); }
+  // cejas
+  for (const s of [-1, 1]) add(hd, cap(.032, .2), clay('#2b1d1a'), [s * .26, o.browY ?? .33, .63], [0, 0, Math.PI / 2 + s * (o.browTilt ?? .1)]);
+  // boca
+  if (o.mouth === 'o') add(hd, sph(.09), clay('#5a1f1f', .5), [0, -.33, .64], [0, 0, 0], [1, 1.35, .5]);
+  else { const m = add(hd, new THREE.TorusGeometry(.13, .028, 10, 24, Math.PI), clay('#3a1d1a'), [0, -.27, .65], [0, 0, Math.PI]); }
+  if (o.glasses) { const gl = clay('#1d1a1a', .4);
+    for (const s of [-1, 1]) add(hd, new THREE.TorusGeometry(.17, .025, 10, 36), gl, [s * .25, .09, .7]);
+    add(hd, cap(.02, .1), gl, [0, .1, .72], [0, 0, Math.PI / 2]); }
+  o.hairFn(hd, hair);
+  g.position.set(...o.pos); g.rotation.y = o.rotY || 0; scene.add(g); return g;
+}
+
+// ---- Alex: pelo de punta, sudadera coral, mirando el móvil con susto ----
+person({ pos: [1.05, 0, 0], rotY: -.28, skin: '#f2b98f', top: '#ff6b6b', pants: '#34406b', shoes: '#f8f9fa', hair: '#3a2618', hood: true,
+  eyesBig: true, mouth: 'o', browY: .42, browTilt: -.25, headTilt: [.22, 0, 0],
+  arms(g, top, skin) {
+    for (const s of [-1, 1]) { limb(g, [s * .55, 2.3, 0], [s * .62, 1.72, .25], .14, top); limb(g, [s * .62, 1.72, .25], [s * .14, 2.05, .62], .13, top);
+      add(g, sph(.13), skin, [s * .12, 2.08, .68]); }
+    add(g, new RoundedBoxGeometry(.32, .56, .05, 4, .04), clay('#1b1e2b', .3), [0, 2.22, .74], [-.55, 0, 0]);
+    add(g, new RoundedBoxGeometry(.27, .48, .01, 2, .005), new THREE.MeshBasicMaterial({ color: '#8cf5c4' }), [0, 2.235, .77], [-.55, 0, 0]);
+  },
+  hairFn(hd, hair) {
+    add(hd, sph(.75), hair, [0, .12, -.06], [-.5, 0, 0], [1.03, .95, 1.02]).geometry = new THREE.SphereGeometry(.75, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2.05);
+    const spikes = [[0, .78, .3, 0, -.55], [-.28, .74, .3, .35, -.5], [.28, .74, .3, -.35, -.5], [-.55, .55, .0, .95, -.1], [.55, .55, .0, -.95, -.1], [0, .76, -.2, 0, .45], [-.32, .66, -.28, .5, .45], [.32, .66, -.28, -.5, .45]];
+    for (const [x, y, z, rz, rx] of spikes) add(hd, new THREE.ConeGeometry(.2, .5, 16), hair, [x, y, z], [rx, 0, rz]);
+  } });
+
+// ---- Lucía: gafas, pelo largo, jersey turquesa, brazos cruzados ----
+person({ pos: [-1.05, 0, 0], rotY: .3, skin: '#e3a07a', top: '#20c997', pants: '#2b2f45', shoes: '#ff922b', hair: '#8a3b1b', knit: true, glasses: true,
+  mouth: 'smile', browTilt: .05, headTilt: [0, 0, .08],
+  arms(g, top, skin) {
+    limb(g, [-.55, 2.3, 0], [-.6, 1.8, .3], .15, top); limb(g, [-.6, 1.8, .3], [.35, 1.88, .5], .15, top);
+    limb(g, [.55, 2.3, 0], [.6, 1.8, .3], .15, top); limb(g, [.6, 1.8, .3], [-.35, 1.98, .56], .15, top);
+    add(g, sph(.13), skin, [.42, 1.88, .52]); add(g, sph(.13), skin, [-.42, 1.98, .58]);
+  },
+  hairFn(hd, hair) {
+    const capm = add(hd, sph(.78), hair, [0, .08, -.05], [-.55, 0, 0], [1.04, .98, 1.03]); capm.geometry = new THREE.SphereGeometry(.78, 40, 20, 0, Math.PI * 2, 0, Math.PI / 1.9);
+    add(hd, cap(.62, 1.1), hair, [0, -.75, -.32], [0, 0, 0], [1.2, 1, .7]);
+    for (const s of [-1, 1]) add(hd, cap(.25, 1.25), hair, [s * .7, -.78, -.02], [0, 0, s * .1], [1, 1, .75]);
+    add(hd, sph(.36), hair, [-.28, .55, .42], [-.3, 0, .45], [1.5, .5, .7]); // flequillo de lado
+    add(hd, sph(.3), hair, [.3, .52, .38], [-.3, 0, -.5], [1.2, .45, .65]);
+  } });
+
+renderer.render(scene, camera);
+window.snap = async (name) => { renderer.render(scene, camera); const b = await new Promise(r => renderer.domElement.toBlob(r, 'image/jpeg', .92)); await fetch('/frames-demo/' + name, { method: 'PUT', body: b }); return b.size; };
+window.ready = true;
+</script></body></html>
