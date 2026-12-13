@@ -65,7 +65,7 @@ Requisitos: Node, FFmpeg, `cd toon3d; npm install` (ver `README.md`).
 
 ## Publicar (solo con OK)
 
-- Con el conector de **Metricool**: YouTube Short 17:00, Instagram Reel 18:00, TikTok 20:00 (hora de Madrid). YouTube: no hecho para niños, categoría Educación. TikTok: marcar contenido generado con IA.
+- Con el conector de **Metricool**: Instagram Reel 10:00, TikTok 12:00, YouTube Short 16:00 (hora de Madrid; horario elegido el 13/12/2026 según las «mejores horas» de Metricool; revisar cuando haya datos propios). YouTube: no hecho para niños, categoría Educación. TikTok: marcar contenido generado con IA.
 - El vídeo se sube primero a Google Drive (compartido «cualquiera con el enlace»); se le da a Metricool el enlace `/view` en la primera publicación y luego se reutiliza la URL de `static.metricool.com` que devuelve para las otras dos.
 - Pie: gancho en 1–2 frases + «📌 Guárdalo…» + aviso educativo + 6–8 hashtags (#finanzaspersonales #educacionfinanciera #adultoenapuros + los del tema).
 - Después de crear/cambiar publicaciones, compruébalas con `getScheduledPosts`.
