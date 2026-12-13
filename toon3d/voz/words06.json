@@ -1,0 +1,641 @@
+{
+ "text": "¿Te vas a comprar un coche eléctrico? Puedes ahorrar hasta 3.000 euros en la renta… si te das prisa.\n\nEs una deducción: el 15 por ciento de lo que cuesta, con un máximo de 3.000. Pagas menos a Hacienda.\n\nEléctricos o híbridos enchufables nuevos, etiqueta CERO, matriculados antes del 31 de diciembre de 2026.\n\nPrecio máximo: 45.000 euros sin IVA. Y las ayudas que recibas se restan.\n\nLa trampa: solo baja la parte estatal de tu I-R-P-F. Si pagas poco, lo que sobra se pierde.\n\nY el borrador no te la pone: añádela tú, con la factura a mano.\n\nGuárdalo, y date prisa: el reloj corre.",
+ "words": [
+  {
+   "text": "¿Te",
+   "type": "word",
+   "start": 0,
+   "end": 0.16
+  },
+  {
+   "text": "vas",
+   "type": "word",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "text": "a",
+   "type": "word",
+   "start": 0.347,
+   "end": 0.373
+  },
+  {
+   "text": "comprar",
+   "type": "word",
+   "start": 0.4,
+   "end": 0.72
+  },
+  {
+   "text": "un",
+   "type": "word",
+   "start": 0.76,
+   "end": 0.8
+  },
+  {
+   "text": "coche",
+   "type": "word",
+   "start": 0.88,
+   "end": 1.04
+  },
+  {
+   "text": "eléctrico?",
+   "type": "word",
+   "start": 1.12,
+   "end": 1.84
+  },
+  {
+   "text": "Puedes",
+   "type": "word",
+   "start": 2.08,
+   "end": 2.32
+  },
+  {
+   "text": "ahorrar",
+   "type": "word",
+   "start": 2.36,
+   "end": 2.64
+  },
+  {
+   "text": "hasta",
+   "type": "word",
+   "start": 2.72,
+   "end": 2.88
+  },
+  {
+   "text": "3.000",
+   "type": "word",
+   "start": 2.96,
+   "end": 3.44
+  },
+  {
+   "text": "euros",
+   "type": "word",
+   "start": 3.52,
+   "end": 3.76
+  },
+  {
+   "text": "en",
+   "type": "word",
+   "start": 3.84,
+   "end": 3.92
+  },
+  {
+   "text": "la",
+   "type": "word",
+   "start": 3.96,
+   "end": 4
+  },
+  {
+   "text": "renta…",
+   "type": "word",
+   "start": 4.08,
+   "end": 4.72
+  },
+  {
+   "text": "si",
+   "type": "word",
+   "start": 4.8,
+   "end": 4.88
+  },
+  {
+   "text": "te",
+   "type": "word",
+   "start": 4.96,
+   "end": 5.04
+  },
+  {
+   "text": "das",
+   "type": "word",
+   "start": 5.12,
+   "end": 5.2
+  },
+  {
+   "text": "prisa.",
+   "type": "word",
+   "start": 5.28,
+   "end": 5.84
+  },
+  {
+   "text": "Es",
+   "type": "word",
+   "start": 6.08,
+   "end": 6.24
+  },
+  {
+   "text": "una",
+   "type": "word",
+   "start": 6.32,
+   "end": 6.4
+  },
+  {
+   "text": "deducción:",
+   "type": "word",
+   "start": 6.48,
+   "end": 7.28
+  },
+  {
+   "text": "el",
+   "type": "word",
+   "start": 7.32,
+   "end": 7.36
+  },
+  {
+   "text": "15",
+   "type": "word",
+   "start": 7.52,
+   "end": 7.76
+  },
+  {
+   "text": "por",
+   "type": "word",
+   "start": 7.84,
+   "end": 7.92
+  },
+  {
+   "text": "ciento",
+   "type": "word",
+   "start": 8,
+   "end": 8.24
+  },
+  {
+   "text": "de",
+   "type": "word",
+   "start": 8.28,
+   "end": 8.32
+  },
+  {
+   "text": "lo",
+   "type": "word",
+   "start": 8.4,
+   "end": 8.44
+  },
+  {
+   "text": "que",
+   "type": "word",
+   "start": 8.48,
+   "end": 8.56
+  },
+  {
+   "text": "cuesta,",
+   "type": "word",
+   "start": 8.64,
+   "end": 9.12
+  },
+  {
+   "text": "con",
+   "type": "word",
+   "start": 9.16,
+   "end": 9.2
+  },
+  {
+   "text": "un",
+   "type": "word",
+   "start": 9.28,
+   "end": 9.32
+  },
+  {
+   "text": "máximo",
+   "type": "word",
+   "start": 9.36,
+   "end": 9.68
+  },
+  {
+   "text": "de",
+   "type": "word",
+   "start": 9.76,
+   "end": 9.8
+  },
+  {
+   "text": "3.000.",
+   "type": "word",
+   "start": 9.84,
+   "end": 10.64
+  },
+  {
+   "text": "Pagas",
+   "type": "word",
+   "start": 10.72,
+   "end": 10.88
+  },
+  {
+   "text": "menos",
+   "type": "word",
+   "start": 10.96,
+   "end": 11.2
+  },
+  {
+   "text": "a",
+   "type": "word",
+   "start": 11.28,
+   "end": 11.34
+  },
+  {
+   "text": "Hacienda.",
+   "type": "word",
+   "start": 11.4,
+   "end": 12
+  },
+  {
+   "text": "Eléctricos",
+   "type": "word",
+   "start": 12.24,
+   "end": 12.8
+  },
+  {
+   "text": "o",
+   "type": "word",
+   "start": 12.88,
+   "end": 12.96
+  },
+  {
+   "text": "híbridos",
+   "type": "word",
+   "start": 13.04,
+   "end": 13.36
+  },
+  {
+   "text": "enchufables",
+   "type": "word",
+   "start": 13.44,
+   "end": 13.92
+  },
+  {
+   "text": "nuevos,",
+   "type": "word",
+   "start": 14,
+   "end": 14.48
+  },
+  {
+   "text": "etiqueta",
+   "type": "word",
+   "start": 14.56,
+   "end": 14.96
+  },
+  {
+   "text": "CERO,",
+   "type": "word",
+   "start": 15.12,
+   "end": 15.52
+  },
+  {
+   "text": "matriculados",
+   "type": "word",
+   "start": 15.6,
+   "end": 16.24
+  },
+  {
+   "text": "antes",
+   "type": "word",
+   "start": 16.32,
+   "end": 16.64
+  },
+  {
+   "text": "del",
+   "type": "word",
+   "start": 16.72,
+   "end": 16.8
+  },
+  {
+   "text": "31",
+   "type": "word",
+   "start": 16.88,
+   "end": 17.12
+  },
+  {
+   "text": "de",
+   "type": "word",
+   "start": 17.2,
+   "end": 17.48
+  },
+  {
+   "text": "diciembre",
+   "type": "word",
+   "start": 17.52,
+   "end": 17.92
+  },
+  {
+   "text": "de",
+   "type": "word",
+   "start": 18,
+   "end": 18.08
+  },
+  {
+   "text": "2026.",
+   "type": "word",
+   "start": 18.16,
+   "end": 19.44
+  },
+  {
+   "text": "Precio",
+   "type": "word",
+   "start": 19.56,
+   "end": 19.68
+  },
+  {
+   "text": "máximo:",
+   "type": "word",
+   "start": 19.76,
+   "end": 20.32
+  },
+  {
+   "text": "45.000",
+   "type": "word",
+   "start": 20.36,
+   "end": 20.72
+  },
+  {
+   "text": "euros",
+   "type": "word",
+   "start": 20.773,
+   "end": 21.6
+  },
+  {
+   "text": "sin",
+   "type": "word",
+   "start": 21.68,
+   "end": 21.84
+  },
+  {
+   "text": "IVA.",
+   "type": "word",
+   "start": 21.96,
+   "end": 22.48
+  },
+  {
+   "text": "Y",
+   "type": "word",
+   "start": 22.507,
+   "end": 22.533
+  },
+  {
+   "text": "las",
+   "type": "word",
+   "start": 22.56,
+   "end": 22.72
+  },
+  {
+   "text": "ayudas",
+   "type": "word",
+   "start": 22.76,
+   "end": 23.04
+  },
+  {
+   "text": "que",
+   "type": "word",
+   "start": 23.08,
+   "end": 23.12
+  },
+  {
+   "text": "recibas",
+   "type": "word",
+   "start": 23.2,
+   "end": 23.6
+  },
+  {
+   "text": "se",
+   "type": "word",
+   "start": 23.68,
+   "end": 23.76
+  },
+  {
+   "text": "restan.",
+   "type": "word",
+   "start": 23.84,
+   "end": 24.72
+  },
+  {
+   "text": "La",
+   "type": "word",
+   "start": 24.8,
+   "end": 24.88
+  },
+  {
+   "text": "trampa:",
+   "type": "word",
+   "start": 24.96,
+   "end": 25.76
+  },
+  {
+   "text": "solo",
+   "type": "word",
+   "start": 25.8,
+   "end": 26
+  },
+  {
+   "text": "baja",
+   "type": "word",
+   "start": 26.08,
+   "end": 26.32
+  },
+  {
+   "text": "la",
+   "type": "word",
+   "start": 26.4,
+   "end": 26.48
+  },
+  {
+   "text": "parte",
+   "type": "word",
+   "start": 26.56,
+   "end": 26.72
+  },
+  {
+   "text": "estatal",
+   "type": "word",
+   "start": 26.8,
+   "end": 27.12
+  },
+  {
+   "text": "de",
+   "type": "word",
+   "start": 27.16,
+   "end": 27.2
+  },
+  {
+   "text": "tu",
+   "type": "word",
+   "start": 27.28,
+   "end": 27.44
+  },
+  {
+   "text": "I-R-P-F.",
+   "type": "word",
+   "start": 27.52,
+   "end": 28.64
+  },
+  {
+   "text": "Si",
+   "type": "word",
+   "start": 28.68,
+   "end": 28.72
+  },
+  {
+   "text": "pagas",
+   "type": "word",
+   "start": 28.8,
+   "end": 29.04
+  },
+  {
+   "text": "poco,",
+   "type": "word",
+   "start": 29.12,
+   "end": 29.6
+  },
+  {
+   "text": "lo",
+   "type": "word",
+   "start": 29.64,
+   "end": 29.68
+  },
+  {
+   "text": "que",
+   "type": "word",
+   "start": 29.76,
+   "end": 29.84
+  },
+  {
+   "text": "sobra",
+   "type": "word",
+   "start": 29.92,
+   "end": 30.16
+  },
+  {
+   "text": "se",
+   "type": "word",
+   "start": 30.24,
+   "end": 30.4
+  },
+  {
+   "text": "pierde.",
+   "type": "word",
+   "start": 30.453,
+   "end": 31.2
+  },
+  {
+   "text": "Y",
+   "type": "word",
+   "start": 31.227,
+   "end": 31.253
+  },
+  {
+   "text": "el",
+   "type": "word",
+   "start": 31.28,
+   "end": 31.32
+  },
+  {
+   "text": "borrador",
+   "type": "word",
+   "start": 31.36,
+   "end": 31.76
+  },
+  {
+   "text": "no",
+   "type": "word",
+   "start": 31.84,
+   "end": 31.92
+  },
+  {
+   "text": "te",
+   "type": "word",
+   "start": 32,
+   "end": 32.08
+  },
+  {
+   "text": "la",
+   "type": "word",
+   "start": 32.12,
+   "end": 32.16
+  },
+  {
+   "text": "pone:",
+   "type": "word",
+   "start": 32.24,
+   "end": 32.72
+  },
+  {
+   "text": "añádela",
+   "type": "word",
+   "start": 32.84,
+   "end": 33.2
+  },
+  {
+   "text": "tú,",
+   "type": "word",
+   "start": 33.24,
+   "end": 33.6
+  },
+  {
+   "text": "con",
+   "type": "word",
+   "start": 33.64,
+   "end": 33.68
+  },
+  {
+   "text": "la",
+   "type": "word",
+   "start": 33.76,
+   "end": 33.8
+  },
+  {
+   "text": "factura",
+   "type": "word",
+   "start": 33.84,
+   "end": 34.16
+  },
+  {
+   "text": "a",
+   "type": "word",
+   "start": 34.2,
+   "end": 34.24
+  },
+  {
+   "text": "mano.",
+   "type": "word",
+   "start": 34.32,
+   "end": 34.96
+  },
+  {
+   "text": "Guárdalo,",
+   "type": "word",
+   "start": 35.04,
+   "end": 35.68
+  },
+  {
+   "text": "y",
+   "type": "word",
+   "start": 35.72,
+   "end": 35.76
+  },
+  {
+   "text": "date",
+   "type": "word",
+   "start": 35.88,
+   "end": 36
+  },
+  {
+   "text": "prisa:",
+   "type": "word",
+   "start": 36.04,
+   "end": 36.64
+  },
+  {
+   "text": "el",
+   "type": "word",
+   "start": 36.68,
+   "end": 36.72
+  },
+  {
+   "text": "reloj",
+   "type": "word",
+   "start": 36.8,
+   "end": 37.2
+  },
+  {
+   "text": "corre.",
+   "type": "word",
+   "start": 37.28,
+   "end": 37.84
+  }
+ ]
+}
