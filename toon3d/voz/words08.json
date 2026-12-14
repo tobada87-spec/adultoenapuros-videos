@@ -1,0 +1,808 @@
+{
+ "words": [
+  {
+   "text": "¿Te",
+   "type": "word",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "text": "ha",
+   "type": "word",
+   "start": 0.16,
+   "end": 0.2
+  },
+  {
+   "text": "tocado",
+   "type": "word",
+   "start": 0.24,
+   "end": 0.56
+  },
+  {
+   "text": "la",
+   "type": "word",
+   "start": 0.6,
+   "end": 0.64
+  },
+  {
+   "text": "Lotería",
+   "type": "word",
+   "start": 0.72,
+   "end": 1.04
+  },
+  {
+   "text": "de",
+   "type": "word",
+   "start": 1.12,
+   "end": 1.16
+  },
+  {
+   "text": "Navidad?",
+   "type": "word",
+   "start": 1.2,
+   "end": 1.68
+  },
+  {
+   "text": "El",
+   "type": "word",
+   "start": 2.16,
+   "end": 2.32
+  },
+  {
+   "text": "duende",
+   "type": "word",
+   "start": 2.36,
+   "end": 2.56
+  },
+  {
+   "text": "de",
+   "type": "word",
+   "start": 2.64,
+   "end": 2.68
+  },
+  {
+   "text": "Hacienda",
+   "type": "word",
+   "start": 2.72,
+   "end": 3.2
+  },
+  {
+   "text": "ya",
+   "type": "word",
+   "start": 3.28,
+   "end": 3.44
+  },
+  {
+   "text": "viene",
+   "type": "word",
+   "start": 3.52,
+   "end": 3.76
+  },
+  {
+   "text": "a",
+   "type": "word",
+   "start": 3.8,
+   "end": 3.84
+  },
+  {
+   "text": "por",
+   "type": "word",
+   "start": 3.92,
+   "end": 4
+  },
+  {
+   "text": "su",
+   "type": "word",
+   "start": 4.08,
+   "end": 4.16
+  },
+  {
+   "text": "parte…",
+   "type": "word",
+   "start": 4.24,
+   "end": 5.12
+  },
+  {
+   "text": "o",
+   "type": "word",
+   "start": 5.2,
+   "end": 5.28
+  },
+  {
+   "text": "no.",
+   "type": "word",
+   "start": 5.36,
+   "end": 5.84
+  },
+  {
+   "text": "Los",
+   "type": "word",
+   "start": 6.16,
+   "end": 6.32
+  },
+  {
+   "text": "primeros",
+   "type": "word",
+   "start": 6.44,
+   "end": 6.72
+  },
+  {
+   "text": "cuarenta",
+   "type": "word",
+   "start": 6.8,
+   "end": 7.28
+  },
+  {
+   "text": "mil",
+   "type": "word",
+   "start": 7.36,
+   "end": 7.44
+  },
+  {
+   "text": "euros",
+   "type": "word",
+   "start": 7.52,
+   "end": 7.84
+  },
+  {
+   "text": "de",
+   "type": "word",
+   "start": 7.88,
+   "end": 7.92
+  },
+  {
+   "text": "cada",
+   "type": "word",
+   "start": 8,
+   "end": 8.16
+  },
+  {
+   "text": "décimo",
+   "type": "word",
+   "start": 8.24,
+   "end": 8.64
+  },
+  {
+   "text": "no",
+   "type": "word",
+   "start": 8.88,
+   "end": 8.96
+  },
+  {
+   "text": "los",
+   "type": "word",
+   "start": 9.04,
+   "end": 9.2
+  },
+  {
+   "text": "toca.",
+   "type": "word",
+   "start": 9.28,
+   "end": 10
+  },
+  {
+   "text": "Así",
+   "type": "word",
+   "start": 10.08,
+   "end": 10.24
+  },
+  {
+   "text": "que",
+   "type": "word",
+   "start": 10.32,
+   "end": 10.48
+  },
+  {
+   "text": "el",
+   "type": "word",
+   "start": 10.64,
+   "end": 10.8
+  },
+  {
+   "text": "reintegro,",
+   "type": "word",
+   "start": 10.88,
+   "end": 11.68
+  },
+  {
+   "text": "la",
+   "type": "word",
+   "start": 11.72,
+   "end": 11.76
+  },
+  {
+   "text": "pedrea,",
+   "type": "word",
+   "start": 11.84,
+   "end": 12.56
+  },
+  {
+   "text": "el",
+   "type": "word",
+   "start": 12.64,
+   "end": 12.72
+  },
+  {
+   "text": "quinto",
+   "type": "word",
+   "start": 12.8,
+   "end": 13.2
+  },
+  {
+   "text": "y",
+   "type": "word",
+   "start": 13.24,
+   "end": 13.28
+  },
+  {
+   "text": "el",
+   "type": "word",
+   "start": 13.36,
+   "end": 13.44
+  },
+  {
+   "text": "cuarto…",
+   "type": "word",
+   "start": 13.52,
+   "end": 14.16
+  },
+  {
+   "text": "te",
+   "type": "word",
+   "start": 14.24,
+   "end": 14.32
+  },
+  {
+   "text": "los",
+   "type": "word",
+   "start": 14.44,
+   "end": 14.56
+  },
+  {
+   "text": "quedas",
+   "type": "word",
+   "start": 14.6,
+   "end": 14.88
+  },
+  {
+   "text": "enteros.",
+   "type": "word",
+   "start": 15.04,
+   "end": 15.68
+  },
+  {
+   "text": "Y",
+   "type": "word",
+   "start": 15.92,
+   "end": 16
+  },
+  {
+   "text": "cuenta",
+   "type": "word",
+   "start": 16.04,
+   "end": 16.32
+  },
+  {
+   "text": "por",
+   "type": "word",
+   "start": 16.4,
+   "end": 16.48
+  },
+  {
+   "text": "décimo:",
+   "type": "word",
+   "start": 16.52,
+   "end": 17.36
+  },
+  {
+   "text": "con",
+   "type": "word",
+   "start": 17.44,
+   "end": 17.52
+  },
+  {
+   "text": "tres",
+   "type": "word",
+   "start": 17.6,
+   "end": 17.76
+  },
+  {
+   "text": "décimos",
+   "type": "word",
+   "start": 17.84,
+   "end": 18.24
+  },
+  {
+   "text": "del",
+   "type": "word",
+   "start": 18.32,
+   "end": 18.4
+  },
+  {
+   "text": "cuarto,",
+   "type": "word",
+   "start": 18.48,
+   "end": 19.04
+  },
+  {
+   "text": "sesenta",
+   "type": "word",
+   "start": 19.12,
+   "end": 19.44
+  },
+  {
+   "text": "mil",
+   "type": "word",
+   "start": 19.52,
+   "end": 19.68
+  },
+  {
+   "text": "euros,",
+   "type": "word",
+   "start": 19.76,
+   "end": 20.32
+  },
+  {
+   "text": "el",
+   "type": "word",
+   "start": 20.4,
+   "end": 20.48
+  },
+  {
+   "text": "duende",
+   "type": "word",
+   "start": 20.52,
+   "end": 20.88
+  },
+  {
+   "text": "no",
+   "type": "word",
+   "start": 20.96,
+   "end": 21.04
+  },
+  {
+   "text": "se",
+   "type": "word",
+   "start": 21.2,
+   "end": 21.28
+  },
+  {
+   "text": "lleva",
+   "type": "word",
+   "start": 21.36,
+   "end": 21.6
+  },
+  {
+   "text": "ni",
+   "type": "word",
+   "start": 21.76,
+   "end": 21.84
+  },
+  {
+   "text": "uno.",
+   "type": "word",
+   "start": 21.92,
+   "end": 22.64
+  },
+  {
+   "text": "Solo",
+   "type": "word",
+   "start": 22.72,
+   "end": 22.88
+  },
+  {
+   "text": "pilla",
+   "type": "word",
+   "start": 22.96,
+   "end": 23.2
+  },
+  {
+   "text": "con",
+   "type": "word",
+   "start": 23.28,
+   "end": 23.36
+  },
+  {
+   "text": "el",
+   "type": "word",
+   "start": 23.44,
+   "end": 23.52
+  },
+  {
+   "text": "Gordo,",
+   "type": "word",
+   "start": 23.6,
+   "end": 24.08
+  },
+  {
+   "text": "el",
+   "type": "word",
+   "start": 24.12,
+   "end": 24.16
+  },
+  {
+   "text": "segundo",
+   "type": "word",
+   "start": 24.24,
+   "end": 24.72
+  },
+  {
+   "text": "y",
+   "type": "word",
+   "start": 24.88,
+   "end": 24.96
+  },
+  {
+   "text": "el",
+   "type": "word",
+   "start": 25.04,
+   "end": 25.12
+  },
+  {
+   "text": "tercero:",
+   "type": "word",
+   "start": 25.2,
+   "end": 26
+  },
+  {
+   "text": "el",
+   "type": "word",
+   "start": 26.08,
+   "end": 26.16
+  },
+  {
+   "text": "veinte",
+   "type": "word",
+   "start": 26.24,
+   "end": 26.48
+  },
+  {
+   "text": "por",
+   "type": "word",
+   "start": 26.56,
+   "end": 26.64
+  },
+  {
+   "text": "ciento",
+   "type": "word",
+   "start": 26.72,
+   "end": 26.96
+  },
+  {
+   "text": "de",
+   "type": "word",
+   "start": 27.04,
+   "end": 27.12
+  },
+  {
+   "text": "lo",
+   "type": "word",
+   "start": 27.16,
+   "end": 27.2
+  },
+  {
+   "text": "que",
+   "type": "word",
+   "start": 27.28,
+   "end": 27.36
+  },
+  {
+   "text": "pase",
+   "type": "word",
+   "start": 27.44,
+   "end": 27.68
+  },
+  {
+   "text": "de",
+   "type": "word",
+   "start": 27.76,
+   "end": 27.84
+  },
+  {
+   "text": "cuarenta",
+   "type": "word",
+   "start": 27.88,
+   "end": 28.2
+  },
+  {
+   "text": "mil.",
+   "type": "word",
+   "start": 28.24,
+   "end": 28.56
+  },
+  {
+   "text": "Con",
+   "type": "word",
+   "start": 28.96,
+   "end": 29.12
+  },
+  {
+   "text": "el",
+   "type": "word",
+   "start": 29.16,
+   "end": 29.2
+  },
+  {
+   "text": "Gordo:",
+   "type": "word",
+   "start": 29.28,
+   "end": 29.92
+  },
+  {
+   "text": "setenta",
+   "type": "word",
+   "start": 30,
+   "end": 30.32
+  },
+  {
+   "text": "y",
+   "type": "word",
+   "start": 30.36,
+   "end": 30.4
+  },
+  {
+   "text": "dos",
+   "type": "word",
+   "start": 30.48,
+   "end": 30.56
+  },
+  {
+   "text": "mil",
+   "type": "word",
+   "start": 30.64,
+   "end": 30.72
+  },
+  {
+   "text": "para",
+   "type": "word",
+   "start": 30.88,
+   "end": 31.04
+  },
+  {
+   "text": "él,",
+   "type": "word",
+   "start": 31.12,
+   "end": 31.44
+  },
+  {
+   "text": "y",
+   "type": "word",
+   "start": 31.48,
+   "end": 31.52
+  },
+  {
+   "text": "trescientos",
+   "type": "word",
+   "start": 31.68,
+   "end": 32.24
+  },
+  {
+   "text": "veintiocho",
+   "type": "word",
+   "start": 32.32,
+   "end": 32.8
+  },
+  {
+   "text": "mil",
+   "type": "word",
+   "start": 32.88,
+   "end": 32.96
+  },
+  {
+   "text": "para",
+   "type": "word",
+   "start": 33.12,
+   "end": 33.28
+  },
+  {
+   "text": "ti.",
+   "type": "word",
+   "start": 33.36,
+   "end": 33.92
+  },
+  {
+   "text": "Y",
+   "type": "word",
+   "start": 33.96,
+   "end": 34
+  },
+  {
+   "text": "si",
+   "type": "word",
+   "start": 34.08,
+   "end": 34.16
+  },
+  {
+   "text": "lo",
+   "type": "word",
+   "start": 34.2,
+   "end": 34.24
+  },
+  {
+   "text": "compartes,",
+   "type": "word",
+   "start": 34.32,
+   "end": 35.12
+  },
+  {
+   "text": "decidlo",
+   "type": "word",
+   "start": 35.24,
+   "end": 35.6
+  },
+  {
+   "text": "al",
+   "type": "word",
+   "start": 35.64,
+   "end": 35.68
+  },
+  {
+   "text": "cobrarlo,",
+   "type": "word",
+   "start": 35.76,
+   "end": 36.48
+  },
+  {
+   "text": "o",
+   "type": "word",
+   "start": 36.52,
+   "end": 36.56
+  },
+  {
+   "text": "Hacienda",
+   "type": "word",
+   "start": 36.6,
+   "end": 37.04
+  },
+  {
+   "text": "puede",
+   "type": "word",
+   "start": 37.12,
+   "end": 37.36
+  },
+  {
+   "text": "pensar",
+   "type": "word",
+   "start": 37.4,
+   "end": 37.76
+  },
+  {
+   "text": "que",
+   "type": "word",
+   "start": 37.84,
+   "end": 37.92
+  },
+  {
+   "text": "es",
+   "type": "word",
+   "start": 38,
+   "end": 38.08
+  },
+  {
+   "text": "un",
+   "type": "word",
+   "start": 38.12,
+   "end": 38.16
+  },
+  {
+   "text": "regalo.",
+   "type": "word",
+   "start": 38.24,
+   "end": 38.96
+  },
+  {
+   "text": "¿No",
+   "type": "word",
+   "start": 39.28,
+   "end": 39.36
+  },
+  {
+   "text": "te",
+   "type": "word",
+   "start": 39.44,
+   "end": 39.52
+  },
+  {
+   "text": "ha",
+   "type": "word",
+   "start": 39.547,
+   "end": 39.573
+  },
+  {
+   "text": "tocado?",
+   "type": "word",
+   "start": 39.6,
+   "end": 40.24
+  },
+  {
+   "text": "Queda",
+   "type": "word",
+   "start": 40.48,
+   "end": 40.64
+  },
+  {
+   "text": "el",
+   "type": "word",
+   "start": 40.72,
+   "end": 40.8
+  },
+  {
+   "text": "Niño…",
+   "type": "word",
+   "start": 40.88,
+   "end": 41.52
+  },
+  {
+   "text": "y",
+   "type": "word",
+   "start": 41.56,
+   "end": 41.6
+  },
+  {
+   "text": "las",
+   "type": "word",
+   "start": 41.68,
+   "end": 41.76
+  },
+  {
+   "text": "mismas",
+   "type": "word",
+   "start": 41.84,
+   "end": 42.08
+  },
+  {
+   "text": "reglas.",
+   "type": "word",
+   "start": 42.16,
+   "end": 42.64
+  },
+  {
+   "text": "Guárdalo,",
+   "type": "word",
+   "start": 43.04,
+   "end": 43.64
+  },
+  {
+   "text": "y",
+   "type": "word",
+   "start": 43.76,
+   "end": 43.8
+  },
+  {
+   "text": "mándaselo",
+   "type": "word",
+   "start": 43.84,
+   "end": 44.4
+  },
+  {
+   "text": "a",
+   "type": "word",
+   "start": 44.44,
+   "end": 44.48
+  },
+  {
+   "text": "quien",
+   "type": "word",
+   "start": 44.56,
+   "end": 44.72
+  },
+  {
+   "text": "comparta",
+   "type": "word",
+   "start": 44.8,
+   "end": 45.28
+  },
+  {
+   "text": "décimo",
+   "type": "word",
+   "start": 45.32,
+   "end": 45.68
+  },
+  {
+   "text": "contigo.",
+   "type": "word",
+   "start": 45.8,
+   "end": 46.48
+  }
+ ]
+}
