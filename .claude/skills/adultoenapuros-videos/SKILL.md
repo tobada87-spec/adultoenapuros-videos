@@ -26,6 +26,7 @@ Responde siempre en español.
 - **El tema tiene que quedar claro en el segundo 0**: gancho en los 3 primeros segundos (pregunta o situación que duela) y un título en pantalla desde el primer fotograma.
 - Una idea por plano, algo cambia en pantalla cada 2–4 s. Paga lo que promete el gancho.
 - Cierre ~2 s: «Guárdalo» / «Sígueme» + frase ligada al tema.
+- **Chistes frikis:** intenta meter 1 guiño por vídeo (2 como mucho) a Star Wars, El Señor de los Anillos, Vengadores o Harry Potter. **Solo de palabra o en subtítulos**, con frases propias («Thanos chasquea los dedos… y adiós a media nómina»): nunca dibujar a los personajes ni sus trajes u objetos, imitar voces, copiar diálogos ni usar su música (regla 5). Tiene que entenderse sin haber visto la saga y no tapar la explicación.
 - Siglas que se deletrean, con guiones en el texto de la voz: «I-R-P-F».
 
 ## Estilo visual (2,5D)
