@@ -4,6 +4,7 @@ const fs = require('fs'), path = require('path'), { execFileSync } = require('ch
 const SRC = path.join(__dirname, 'voz');   // voces originales de Dani (daniNN.mp3) y tiempos (wordsNN.json)
 const WORDS = SRC;
 const PLAN = {
+  inocentes: { src: '11', ranges: [[0, 15.85], [15.85, 49.52]], gap: 1.15, tail: 2.3 },
   miedo: { src: '10', ranges: [[0, 56.6]] },
   coche: { src: '07', ranges: [[0, 41.44]] },
   loteria: { src: '08', ranges: [[0, 46.5]] },
@@ -23,7 +24,7 @@ const sil = []; let cur = null;
 for (const l of r.stderr.split('\n')) { let m; if ((m = l.match(/silence_start: ([\d.]+)/))) cur = +m[1]; if ((m = l.match(/silence_end: ([\d.]+)/)) && cur != null) { sil.push([cur, +m[1]]); cur = null; } }
 const inSil = t => sil.find(([a, b]) => t >= a && t <= b);
 // tramos → piezas (quitando el centro de los silencios largos)
-const KEEP = .12, MAXS = .26, GAP = .2; const pieces = [];
+const KEEP = .12, MAXS = .26, GAP = plan.gap ?? .2; const pieces = [];
 for (let [s, e] of plan.ranges) {
   const ss = inSil(s); if (ss) s = Math.max(s, ss[1] - .1);
   const se = inSil(e); if (se) e = Math.min(e, se[0] + .12);
@@ -48,5 +49,5 @@ for (const p of pieces) { if (!p) { segs.push(`[s${k}]`); k++; continue; } segs.
 const sils = []; for (let i = 0; i < k; i++) sils.push(`anullsrc=r=44100:cl=mono,atrim=0:${GAP}[s${i}]`);
 const fc = [...parts, ...sils, `${segs.join('')}concat=n=${segs.length}:v=0:a=1,loudnorm=I=-15:TP=-1.5:LRA=9[out]`].join(';');
 execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', mp3, '-filter_complex', fc, '-map', '[out]', '-ar', '48000', '-ac', '1', `audio/${id}.wav`]);
-fs.writeFileSync(`audio/${id}.words.js`, `window.WORDS=${JSON.stringify(outWords)};window.VDUR=${(DUR + .9).toFixed(2)};`);
+fs.writeFileSync(`audio/${id}.words.js`, `window.WORDS=${JSON.stringify(outWords)};window.VDUR=${(DUR + (plan.tail ?? .9)).toFixed(2)};`);
 console.log(id, 'dur', DUR.toFixed(2), 'pieces', map.length, 'words', outWords.length);
