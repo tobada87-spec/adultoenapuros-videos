@@ -1,5 +1,6 @@
-// Blue Monday (18/01/2027). De momento solo la escena 7: el puesto del Señor Oscuro al pie del volcán.
-// Personaje propio: cíclope rojo con ojo de gato AMARILLO (se ve como el del cartel) dentro de una cara, con corona negra de dibujos; sin cuernos ni llamas. Nunca nombrar sagas.
+// Blue Monday (18/01/2027). De momento solo la escena 7: el puesto de Sauron al pie del volcán.
+// Diseño propio: cíclope rojo con un ojo de fuego dibujado desde cero y cabeza en llamas; sin corona ni ceja. La voz dice «Sauron» por decisión del usuario (16/12/2026), avisado del riesgo.
+// Nada sacado de las películas: ni armadura, ni torre, ni anillo con letras, ni su música o voz.
 const { THREE, V3, mat, mk } = E;
 const S = E.SETS; S.volcan = V3(120, 0, 0);
 const g = new THREE.Group(); g.position.copy(S.volcan); E.scene.add(g);
@@ -35,7 +36,7 @@ const bombs = []; for (let i = 0; i < 30; i++) { const m = mk(new THREE.Dodecahe
 const st = new THREE.Group(); st.position.set(.72, 0, 0); g.add(st);
 mk(E.rbox(2.5, .09, .95, .03), mat('#f3e3c3', .7), [0, 1.12, 0], [0, 0, 0], st);
 for (const s of [-1, 1]) for (const r of [-.42, .42]) mk(new THREE.CylinderGeometry(.03, .03, 1.2, 10), mat('#ced4da', .4), [s * 1.1, .55, 0], [r, 0, 0], st);
-const sign = E.card(760, 400, () => { ctx.fillStyle = '#fff'; rrect(4, 4, 752, 392, 34); ctx.fill(); ctx.fillStyle = '#ffd43b'; rrect(18, 18, 724, 364, 26); ctx.fill(); text('SEÑOR OSCURO', 380, 100, 88, '#3d2260', { weight: 900 }); text('SEGUROS', 380, 206, 96, '#c92a2a', { weight: 900 }); text('Hoy, sin permanencia', 380, 316, 54, '#3d2260', { weight: 800 }); }, { ppu: 470 });
+const sign = E.card(760, 400, () => { ctx.fillStyle = '#fff'; rrect(4, 4, 752, 392, 34); ctx.fill(); ctx.fillStyle = '#ffd43b'; rrect(18, 18, 724, 364, 26); ctx.fill(); text('SEÑOR OSCURO', 380, 100, 88, '#3d2260', { weight: 900 }); text('SE GUARDAN ANILLOS', 380, 206, 58, '#c92a2a', { weight: 900 }); text('Hoy, gratis', 380, 316, 68, '#3d2260', { weight: 800 }); }, { ppu: 470 });
 sign.mesh.position.set(.42, .63, .52); sign.mesh.rotation.x = -.06; st.add(sign.mesh);
 // sombrilla a rayas, medio quemada
 { const u = new THREE.Group(); u.position.set(.75, 0, -.75); u.rotation.z = -.07; st.add(u);
@@ -44,9 +45,9 @@ sign.mesh.position.set(.42, .63, .52); sign.mesh.rotation.x = -.06; st.add(sign.
   mk(new THREE.SphereGeometry(.07, 12, 10), mat('#f1f3f5'), [0, 3.92, 0], [0, 0, 0], u); }
 // maletín
 mk(E.rbox(.62, .4, .2, .05), mat('#8a5a34', .6), [.85, 1.37, -.1], [0, -.25, 0], st); mk(new THREE.TorusGeometry(.1, .022, 8, 20, Math.PI), mat('#5b3920'), [.85, 1.57, -.1], [0, -.25, 0], st); mk(E.rbox(.1, .09, .03, .01), mat('#ffd43b', .3), [.83, 1.4, .02], [0, -.25, 0], st);
-// póliza: sale de la mesa, cae por delante y se desenrolla por el suelo
+// contrato: sale de la mesa, cae por delante y se desenrolla por el suelo
 const PW = .62, path = new THREE.CurvePath(); [[1.18, .05, 1.18, .49], [1.18, .49, .06, .62], [.06, .62, .02, 1.5]].forEach(([y, z, y2, z2]) => path.add(new THREE.LineCurve3(V3(0, y, z), V3(0, y2, z2)))); const PL = path.getLength();
-const polCard = E.card(400, Math.round(400 * PL / PW), () => { const H = 400 * PL / PW; ctx.fillStyle = '#fffaf0'; ctx.fillRect(0, 0, 400, H); text('PÓLIZA', 200, 345, 78, '#3d2260', { weight: 900 }); ctx.fillStyle = '#b9a98c'; for (let y = 405, i = 0; y < H - 40; y += 26, i++) { if (y > 770 && y < 950) continue; ctx.fillRect(40, y, 230 + (i * 67) % 90, 8); } ctx.fillStyle = '#e03131'; rrect(22, 772, 356, 160, 18); ctx.fill(); text('NO CUBRE', 200, 815, 58, '#fff', { weight: 900 }); text('VOLCANES', 200, 886, 58, '#fff', { weight: 900 }); });
+const polCard = E.card(400, Math.round(400 * PL / PW), () => { const H = 400 * PL / PW; ctx.fillStyle = '#fffaf0'; ctx.fillRect(0, 0, 400, H); text('CONTRATO', 200, 345, 66, '#3d2260', { weight: 900 }); ctx.fillStyle = '#b9a98c'; for (let y = 405, i = 0; y < H - 40; y += 26, i++) { if (y > 770 && y < 950) continue; ctx.fillRect(40, y, 230 + (i * 67) % 90, 8); } ctx.fillStyle = '#e03131'; rrect(22, 772, 356, 160, 18); ctx.fill(); text('NO SE', 200, 815, 62, '#fff', { weight: 900 }); text('DEVUELVEN', 200, 886, 54, '#fff', { weight: 900 }); });
 polCard.mesh.visible = false;
 const pGeo = new THREE.PlaneGeometry(PW, PL, 1, 90); { const p = pGeo.attributes.position; for (let i = 0; i < p.count; i++) { const q = path.getPointAt(Math.min(1, Math.max(0, .5 - p.getY(i) / PL))); p.setXYZ(i, p.getX(i), q.y, q.z); } pGeo.computeVertexNormals(); }
 const pol = mk(pGeo, new THREE.MeshStandardMaterial({ map: polCard.tex, roughness: .9, side: THREE.DoubleSide }), [-.85, 0, 0], [0, 0, 0], st);
@@ -56,25 +57,48 @@ const fire = []; for (let i = 0; i < 7; i++) { const m = mk(new THREE.ConeGeomet
 // ---------- personajes ----------
 CAST.oscuro = { skin: '#e03131', hair: '#2a1a35', style: 'none', top: '#4b5a78', pants: '#37435c', shoes: '#1b1e2b' };
 CAST.alexpijama = { ...CAST.alex, top: '#74c0fc', pants: '#74c0fc', shoes: '#ff8fab', strings: false };
+// lenguas de fuego alrededor de la cabeza, más altas por arriba
+function headFire(t, big) {
+  const N = 13;
+  for (const [c, rx, ry, len, ph] of [['#e8380d', 120, 112, 1, 0], ['#ff8a1f', 116, 108, .74, 1.3], ['#ffc800', 112, 104, .46, 2.6]]) {
+    ctx.beginPath();
+    for (let i = 0; i < N; i++) {
+      const a = i / N * Math.PI * 2 - Math.PI / 2, d = Math.PI / N, up = .5 - .5 * Math.sin(a);
+      const L = 150 * Math.tanh(190 * Math.max(0, up - .12) * big * (i % 2 ? .62 : 1) * (1 + .22 * Math.sin(t * 13 + i * 2.4 + ph)) / 150) * len, sw = Math.sin(t * 8 + i * 1.7 + ph) * 12;
+      const x0 = Math.cos(a - d) * rx, y0 = Math.sin(a - d) * ry, x1 = Math.cos(a + d) * rx, y1 = Math.sin(a + d) * ry;
+      const tx = Math.cos(a) * (rx + L * .3) + sw * Math.min(1, L / 40), ty = Math.sin(a) * ry - L;
+      i ? ctx.lineTo(x0, y0) : ctx.moveTo(x0, y0);
+      ctx.quadraticCurveTo(x0 + Math.cos(a) * L * .45, y0 - L * .25, tx, ty); ctx.quadraticCurveTo(x1 + Math.cos(a) * L * .25, y1 - L * .1, x1, y1);
+    }
+    ctx.closePath(); if (len === 1) { ctx.strokeStyle = '#5a0f0f'; ctx.lineWidth = 7; ctx.lineJoin = 'round'; ctx.stroke(); } ctx.fillStyle = c; ctx.fill();
+  }
+}
+function fireEye(t, wide) {
+  const r = 62, q = ctx.createRadialGradient(0, 0, 6, 0, 0, r);
+  [[0, '#ffe066'], [.3, '#ffb01f'], [.62, '#f76707'], [.88, '#b3200a'], [1, '#7a1206']].forEach(([k, c]) => q.addColorStop(k, c));
+  ell(0, 0, r, r, q);
+  // fibras de fuego del iris
+  ctx.lineCap = 'round';
+  for (let i = 0; i < 44; i++) { const a = i / 44 * Math.PI * 2 + .05 * Math.sin(i * 7), k = .5 + .5 * Math.sin(i * 5.3 + t * 5), r0 = 24 + 10 * k, r1 = 44 + 14 * (.5 + .5 * Math.sin(i * 3.7 - t * 4)); ctx.strokeStyle = ['rgba(255,224,102,.75)', 'rgba(150,24,6,.6)', 'rgba(255,146,30,.8)'][i % 3]; ctx.lineWidth = 3.2; ctx.beginPath(); ctx.moveTo(Math.cos(a) * r0, Math.sin(a) * r0); ctx.lineTo(Math.cos(a + .06) * r1, Math.sin(a + .06) * r1); ctx.stroke(); }
+  // pupila vertical con borde encendido
+  const slit = (x, y, c) => { ctx.beginPath(); ctx.moveTo(0, -y); ctx.quadraticCurveTo(x * 2, 0, 0, y); ctx.quadraticCurveTo(-x * 2, 0, 0, -y); ctx.fillStyle = c; ctx.fill(); };
+  const p = wide ? 7 : 10; slit(p + 8, 56, '#ffd43b'); slit(p, 50, '#140a0c');
+  ctx.strokeStyle = '#5a0f0f'; ctx.lineWidth = 7; ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.stroke();
+}
 function oscuroFront(t, o = {}) {
   // camisa, solapas y corbata torcida
   poly([[-44, -408], [44, -408], [0, -285]], '#fff');
   poly([[-44, -410], [-70, -372], [-46, -360], [0, -272], [-6, -292]], '#37435c'); poly([[44, -410], [70, -372], [46, -360], [0, -272], [6, -292]], '#37435c');
   poly([[-12, -404], [14, -404], [10, -380], [36, -292], [14, -266], [-8, -296], [-2, -380]], '#20c997'); ctx.strokeStyle = '#fff3d6'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(1, -352); ctx.lineTo(17, -360); ctx.moveTo(-2, -322); ctx.lineTo(24, -334); ctx.stroke();
   ctx.save(); ctx.translate(0, -535); ctx.rotate(Math.sin(t * 2.1) * .035);
+  headFire(t, o.shock ? 1.35 : 1);
   const hg = ctx.createRadialGradient(-35, -40, 10, 0, 0, 150); hg.addColorStop(0, '#f55b50'); hg.addColorStop(.55, '#e03131'); hg.addColorStop(1, '#b01f1f'); ell(0, 0, 120, 116, hg);
-  // corona negra de picos, de rey de dibujos y algo ladeada
-  ctx.save(); ctx.translate(6, -74); ctx.rotate(.09); ctx.lineJoin = 'round';
-  ctx.beginPath(); ctx.moveTo(-92, 12); ctx.lineTo(-112, -78); ctx.lineTo(-62, -38); ctx.lineTo(-46, -112); ctx.lineTo(-14, -48); ctx.lineTo(0, -134); ctx.lineTo(14, -48); ctx.lineTo(46, -112); ctx.lineTo(62, -38); ctx.lineTo(112, -78); ctx.lineTo(92, 12); ctx.quadraticCurveTo(0, -16, -92, 12); ctx.closePath();
-  ctx.fillStyle = '#1b1722'; ctx.fill(); ctx.strokeStyle = '#1b1722'; ctx.lineWidth = 6; ctx.stroke();
-  ctx.strokeStyle = '#5d5470'; ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-84, -10); ctx.quadraticCurveTo(0, -36, 84, -10); ctx.moveTo(-99, -58); ctx.lineTo(-92, -28); ctx.moveTo(-42, -88); ctx.lineTo(-50, -48); ctx.moveTo(-1, -108); ctx.lineTo(-8, -62); ctx.stroke(); ctx.restore();
-  // ojo de gato amarillo con párpado de vendedor
-  const bl = (t % 3.1) < .12 ? .1 : 1, w = o.shock ? 1.18 : 1;
-  ctx.save(); ctx.translate(0, -8); ctx.scale(w, w * bl); ell(0, 0, 58, 47, '#fff'); ctx.strokeStyle = '#6e1414'; ctx.lineWidth = 6; ctx.stroke(); const lx = o.shock ? 0 : -12; ell(lx, 3, 35, 35, '#ffc800'); ell(lx, 3, o.shock ? 5 : 11, 33, '#1c1226'); ell(lx + 13, -11, 7, 7, '#fff');
-  if (!o.shock) { ctx.beginPath(); ctx.moveTo(-61, -2); ctx.bezierCurveTo(-52, -54, 52, -54, 61, -2); ctx.quadraticCurveTo(0, -34, -61, -2); ctx.fillStyle = '#c42626'; ctx.fill(); ctx.stroke(); } ctx.restore();
-  ctx.strokeStyle = '#2a1a35'; ctx.lineWidth = 13; ctx.beginPath(); ctx.moveTo(-50, o.shock ? -76 : -58); ctx.quadraticCurveTo(0, o.shock ? -96 : -82, 54, o.shock ? -76 : -70); ctx.stroke();
+  // ojo de fuego (dibujo propio) con párpado de vendedor, sin ceja
+  const bl = (t % 3.1) < .12 ? .1 : 1, w = o.shock ? 1.14 : 1;
+  ctx.save(); ctx.translate(0, -22); ctx.scale(w, w * bl); fireEye(t, o.shock);
+  if (!o.shock) { ctx.beginPath(); ctx.moveTo(-66, -14); ctx.bezierCurveTo(-56, -84, 56, -84, 66, -14); ctx.quadraticCurveTo(0, -44, -66, -14); ctx.closePath(); ctx.fillStyle = '#c42626'; ctx.fill(); ctx.strokeStyle = '#5a0f0f'; ctx.lineWidth = 6; ctx.lineJoin = 'round'; ctx.stroke(); } ctx.restore();
   // sonrisa con diente de oro
-  if (o.shock) ell(0, 72, 20, 24, '#5a1f1f');
+  if (o.shock) ell(0, 80, 20, 22, '#5a1f1f');
   else { ctx.beginPath(); ctx.moveTo(-60, 52); ctx.quadraticCurveTo(4, 70, 66, 44); ctx.quadraticCurveTo(54, 100, 2, 100); ctx.quadraticCurveTo(-48, 96, -60, 52); ctx.closePath(); ctx.fillStyle = '#fff'; ctx.fill(); poly([[20, 62], [42, 56], [38, 90], [20, 95]], '#ffd43b'); ctx.strokeStyle = '#6e1414'; ctx.lineWidth = 6; ctx.lineJoin = 'round'; ctx.stroke(); ctx.beginPath(); ctx.moveTo(-60, 52); ctx.quadraticCurveTo(4, 70, 66, 44); ctx.quadraticCurveTo(54, 100, 2, 100); ctx.quadraticCurveTo(-48, 96, -60, 52); ctx.closePath(); ctx.stroke(); ctx.lineWidth = 3; ctx.beginPath(); for (const x of [-32, -6, 20, 42]) { ctx.moveTo(x, 60); ctx.lineTo(x * .9, 94); } ctx.stroke(); }
   ctx.restore();
 }
@@ -82,7 +106,7 @@ const fan = t => () => { ctx.save(); ctx.rotate(Math.sin(t * 11) * .16); for (le
 function pijamaFront() { ctx.save(); ctx.beginPath(); ctx.roundRect(-96, -400, 192, 212, 50); ctx.clip(); ctx.strokeStyle = 'rgba(255,255,255,.6)'; ctx.lineWidth = 9; for (let x = -80; x <= 80; x += 32) { ctx.beginPath(); ctx.moveTo(x, -385); ctx.lineTo(x, -188); ctx.stroke(); } ctx.restore(); for (let i = 0; i < 4; i++) ell(0, -362 + i * 45, 8, 8, '#1c7ed6'); }
 const ring = () => { ctx.save(); ctx.translate(4, -44); ctx.lineCap = 'round'; for (const [c, w] of [['#b8790a', 17], ['#ffc800', 11]]) { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); ctx.arc(0, 0, 23, 0, 7); ctx.stroke(); } ctx.strokeStyle = '#fff3bf'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(0, 0, 24, 3.6, 4.7); ctx.stroke(); ctx.restore(); }; // alianza lisa: sin letras ni brillo mágico
 
-const BOOM = E.w('volcan', 0, 3.9);
+const BOOM = E.w('guardartelo', 0, 5.9) + .35;
 E.shots([{ t: 0, set: 'volcan', p: [-.35, 2.0, 11.4], q: [-.02, 2.35, 0], p2: [.2, 1.9, 10.5], q2: [-.02, 2.3, 0], fov: 40 }]);
 E.shake(BOOM, .16, .8);
 E.start({
