@@ -328,8 +328,10 @@ function frame(t) {
   vignette();
   if (SCRIPT.overlay) { ctx.save(); SCRIPT.overlay(t); ctx.restore(); }
   subtitles(t);
-  text('@adultoenapuros', 540, 1782, 34, 'rgba(255,255,255,0.55)', { weight: 700 });
-  text('Contenido educativo. No es asesoramiento financiero.', 540, 1826, 27, 'rgba(255,255,255,0.65)', { weight: 600 });
+  // E.legalTop: aviso arriba (la interfaz de TikTok tapa la parte baja); los vídeos anteriores lo llevan abajo
+  const up = !!E.legalTop;
+  text('@adultoenapuros', 540, up ? 176 : 1782, 34, up ? 'rgba(255,255,255,.8)' : 'rgba(255,255,255,0.55)', { weight: 700, stroke: up ? 6 : 0 });
+  text('Contenido educativo. No es asesoramiento financiero.', 540, up ? 222 : 1826, up ? 30 : 27, up ? 'rgba(255,255,255,.92)' : 'rgba(255,255,255,0.65)', { weight: 600, stroke: up ? 6 : 0 });
 }
 E.frame = frame;
 window.showAt = t => { frame(t); return 'ok'; };

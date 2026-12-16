@@ -4,6 +4,7 @@ const fs = require('fs'), path = require('path'), { execFileSync } = require('ch
 const SRC = path.join(__dirname, 'voz');   // voces originales de Dani (daniNN.mp3) y tiempos (wordsNN.json)
 const WORDS = SRC;
 const PLAN = {
+  miedo: { src: '10', ranges: [[0, 56.6]] },
   coche: { src: '07', ranges: [[0, 41.44]] },
   loteria: { src: '08', ranges: [[0, 46.5]] },
   paga: { src: '03', ranges: [[4.2, 53.6]] },
