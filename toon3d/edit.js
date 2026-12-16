@@ -7,6 +7,7 @@ const PLAN = {
   miedo: { src: '10', ranges: [[0, 56.6]] },
   coche: { src: '07', ranges: [[0, 41.44]] },
   loteria: { src: '08', ranges: [[0, 46.5]] },
+  cuentas: { src: '09', ranges: [[0, 63.6]] },
   paga: { src: '03', ranges: [[4.2, 53.6]] },
   nomina: { src: '04', ranges: [[0, 9.9], [13.05, 51.85]] },
   irpf1: { src: '05', ranges: [[28.3, 32.56], [0, 4.5], [7.95, 26.75], [73.82, 75.5]] },
