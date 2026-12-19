@@ -14,6 +14,8 @@ const PLAN = {
   irpf1: { src: '05', ranges: [[28.3, 32.56], [0, 4.5], [7.95, 26.75], [73.82, 75.5]] },
   irpf2: { src: '05', ranges: [[5.15, 7.75], [32.75, 75.5]] },
   pres: { src: '00', ranges: [[7.6, 14.55], [14.95, 21.08], [5.35, 7.3], [21.5, 24.68], [25.0, 35.15], [35.5, 38.98], [39.4, 45.45]] },
+  reto: { src: '15', ranges: [[0, 54.16]] },
+  autonomo: { src: '14', ranges: [[0, 23.10], [23.10, 25.00], [25.00, 52.09]], gap: .5, gaps: [.5, 1.5] },
   etf: { src: '02', ranges: [[0, 7.45], [8.95, 9.5], [12.7, 16.6], [20.8, 24.75], [25.3, 28.5], [32.9, 37.45], [38.0, 47.85], [51.6, 67.35], [78.8, 86.42], [86.9, 88.34]] },
 };
 const id = process.argv[2], plan = PLAN[id];
@@ -34,19 +36,20 @@ for (let [s, e] of plan.ranges) {
 }
 pieces.pop();
 // mapa fuente→salida
-const map = []; let out = 0;
-for (const p of pieces) { if (!p) { out += GAP; continue; } map.push({ a: p[0], b: p[1], o: out }); out += p[1] - p[0]; }
+const gapAt = i => plan.gaps?.[i] ?? GAP; // pausa tras cada tramo (gaps la cambia una a una)
+const map = []; let out = 0, sepN = 0;
+for (const p of pieces) { if (!p) { out += gapAt(sepN++); continue; } map.push({ a: p[0], b: p[1], o: out }); out += p[1] - p[0]; }
 const DUR = out;
 const wj = JSON.parse(fs.readFileSync(`${WORDS}/words${plan.src}.json`, 'utf8')); const words = (wj.words || wj).filter(x => !x.type || x.type === 'word');
 const outWords = [];
-for (const m of map) for (const w of words) { if (w.start >= m.a - .02 && w.start < m.b - .05) outWords.push([+(m.o + Math.max(0, w.start - m.a)).toFixed(3), w.text.replace(/I-R-P-F/, 'IRPF')]); }
+for (const m of map) for (const w of words) { if (w.start >= m.a - .02 && w.start < m.b - .05) outWords.push([+(m.o + Math.max(0, w.start - m.a)).toFixed(3), w.text.replace(/I-R-P-F/, 'IRPF').replace(/I-V-A/, 'IVA')]); }
 outWords.sort((x, y) => x[0] - y[0]);
 // audio
 fs.mkdirSync('audio', { recursive: true });
 const parts = map.map((m, i) => `[0:a]atrim=${m.a.toFixed(3)}:${m.b.toFixed(3)},asetpts=PTS-STARTPTS,afade=t=in:d=0.008,afade=t=out:st=${(m.b - m.a - .01).toFixed(3)}:d=0.01[p${i}]`);
 const segs = []; let idx = 0; let k = 0;
 for (const p of pieces) { if (!p) { segs.push(`[s${k}]`); k++; continue; } segs.push(`[p${idx++}]`); }
-const sils = []; for (let i = 0; i < k; i++) sils.push(`anullsrc=r=44100:cl=mono,atrim=0:${GAP}[s${i}]`);
+const sils = []; for (let i = 0; i < k; i++) sils.push(`anullsrc=r=44100:cl=mono,atrim=0:${gapAt(i)}[s${i}]`);
 const fc = [...parts, ...sils, `${segs.join('')}concat=n=${segs.length}:v=0:a=1,loudnorm=I=-15:TP=-1.5:LRA=9[out]`].join(';');
 execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', mp3, '-filter_complex', fc, '-map', '[out]', '-ar', '48000', '-ac', '1', `audio/${id}.wav`]);
 fs.writeFileSync(`audio/${id}.words.js`, `window.WORDS=${JSON.stringify(outWords)};window.VDUR=${(DUR + (plan.tail ?? .9)).toFixed(2)};`);

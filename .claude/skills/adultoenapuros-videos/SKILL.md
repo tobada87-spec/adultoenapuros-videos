@@ -27,7 +27,7 @@ Responde siempre en español.
 - Una idea por plano, algo cambia en pantalla cada 2–4 s. Paga lo que promete el gancho.
 - Cierre ~2 s: «Guárdalo» / «Sígueme» + frase ligada al tema.
 - **Chistes frikis:** intenta meter 1 guiño por vídeo (2 como mucho) a Star Wars, El Señor de los Anillos, Vengadores o Harry Potter. **Solo de palabra o en subtítulos**, con frases propias («Thanos chasquea los dedos… y adiós a media nómina»): nunca dibujar a los personajes ni sus trajes u objetos, imitar voces, copiar diálogos ni usar su música (regla 5). Tiene que entenderse sin haber visto la saga y no tapar la explicación.
-- Siglas que se deletrean, con guiones en el texto de la voz: «I-R-P-F».
+- Siglas que se deletrean, con guiones en el texto de la voz: «I-R-P-F». Las que se leen como palabra van en minúscula para que no las deletree: «iva» (nadie dice «i uve a»).
 - Guarda cada guion en `guiones/<tema>.md` (estado, fuentes y datos por comprobar), para que lo vea también el socio.
 
 ### Lo que funciona (análisis de los 6 primeros vídeos, 19/12/2026)

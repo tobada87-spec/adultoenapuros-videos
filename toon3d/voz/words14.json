@@ -1,0 +1,760 @@
+{
+ "words": [
+  {
+   "text": "Primera",
+   "type": "word",
+   "start": 0,
+   "end": 0.32
+  },
+  {
+   "text": "factura",
+   "type": "word",
+   "start": 0.4,
+   "end": 0.8
+  },
+  {
+   "text": "de",
+   "type": "word",
+   "start": 0.84,
+   "end": 0.88
+  },
+  {
+   "text": "autónomo:",
+   "type": "word",
+   "start": 0.96,
+   "end": 1.84
+  },
+  {
+   "text": "te",
+   "type": "word",
+   "start": 1.92,
+   "end": 2
+  },
+  {
+   "text": "entran",
+   "type": "word",
+   "start": 2.08,
+   "end": 2.4
+  },
+  {
+   "text": "mil",
+   "type": "word",
+   "start": 2.56,
+   "end": 2.64
+  },
+  {
+   "text": "doscientos",
+   "type": "word",
+   "start": 2.8,
+   "end": 3.28
+  },
+  {
+   "text": "diez",
+   "type": "word",
+   "start": 3.44,
+   "end": 3.6
+  },
+  {
+   "text": "euros.",
+   "type": "word",
+   "start": 3.68,
+   "end": 4.16
+  },
+  {
+   "text": "¿Cuánto",
+   "type": "word",
+   "start": 4.56,
+   "end": 4.8
+  },
+  {
+   "text": "te",
+   "type": "word",
+   "start": 4.84,
+   "end": 4.88
+  },
+  {
+   "text": "puedes",
+   "type": "word",
+   "start": 4.96,
+   "end": 5.2
+  },
+  {
+   "text": "gastar?",
+   "type": "word",
+   "start": 5.28,
+   "end": 5.68
+  },
+  {
+   "text": "Primer",
+   "type": "word",
+   "start": 6.24,
+   "end": 6.48
+  },
+  {
+   "text": "mordisco:",
+   "type": "word",
+   "start": 6.56,
+   "end": 7.3
+  },
+  {
+   "text": "Doscientos",
+   "type": "word",
+   "start": 7.3,
+   "end": 7.86
+  },
+  {
+   "text": "diez",
+   "type": "word",
+   "start": 7.94,
+   "end": 8.18
+  },
+  {
+   "text": "son",
+   "type": "word",
+   "start": 8.34,
+   "end": 8.5
+  },
+  {
+   "text": "de",
+   "type": "word",
+   "start": 8.58,
+   "end": 8.66
+  },
+  {
+   "text": "IVA.",
+   "type": "word",
+   "start": 8.74,
+   "end": 8.96
+  },
+  {
+   "text": "No",
+   "type": "word",
+   "start": 9.38,
+   "end": 9.46
+  },
+  {
+   "text": "son",
+   "type": "word",
+   "start": 9.54,
+   "end": 9.62
+  },
+  {
+   "text": "tuyos:",
+   "type": "word",
+   "start": 9.7,
+   "end": 10.34
+  },
+  {
+   "text": "se",
+   "type": "word",
+   "start": 10.38,
+   "end": 10.42
+  },
+  {
+   "text": "los",
+   "type": "word",
+   "start": 10.5,
+   "end": 10.58
+  },
+  {
+   "text": "das",
+   "type": "word",
+   "start": 10.66,
+   "end": 10.82
+  },
+  {
+   "text": "a",
+   "type": "word",
+   "start": 10.86,
+   "end": 10.9
+  },
+  {
+   "text": "Hacienda",
+   "type": "word",
+   "start": 10.98,
+   "end": 11.38
+  },
+  {
+   "text": "cada",
+   "type": "word",
+   "start": 11.54,
+   "end": 11.78
+  },
+  {
+   "text": "trimestre.",
+   "type": "word",
+   "start": 11.86,
+   "end": 12.9
+  },
+  {
+   "text": "Segundo:",
+   "type": "word",
+   "start": 12.98,
+   "end": 13.62
+  },
+  {
+   "text": "el",
+   "type": "word",
+   "start": 13.78,
+   "end": 13.94
+  },
+  {
+   "text": "I-R-P-F.",
+   "type": "word",
+   "start": 14.1,
+   "end": 15.38
+  },
+  {
+   "text": "Cada",
+   "type": "word",
+   "start": 15.78,
+   "end": 15.94
+  },
+  {
+   "text": "trimestre",
+   "type": "word",
+   "start": 16.02,
+   "end": 16.5
+  },
+  {
+   "text": "adelantas,",
+   "type": "word",
+   "start": 16.62,
+   "end": 17.22
+  },
+  {
+   "text": "en",
+   "type": "word",
+   "start": 17.3,
+   "end": 17.38
+  },
+  {
+   "text": "general,",
+   "type": "word",
+   "start": 17.46,
+   "end": 18.02
+  },
+  {
+   "text": "un",
+   "type": "word",
+   "start": 18.1,
+   "end": 18.18
+  },
+  {
+   "text": "veinte",
+   "type": "word",
+   "start": 18.26,
+   "end": 18.5
+  },
+  {
+   "text": "por",
+   "type": "word",
+   "start": 18.58,
+   "end": 18.74
+  },
+  {
+   "text": "ciento",
+   "type": "word",
+   "start": 18.82,
+   "end": 19.06
+  },
+  {
+   "text": "de",
+   "type": "word",
+   "start": 19.14,
+   "end": 19.22
+  },
+  {
+   "text": "lo",
+   "type": "word",
+   "start": 19.26,
+   "end": 19.3
+  },
+  {
+   "text": "que",
+   "type": "word",
+   "start": 19.38,
+   "end": 19.46
+  },
+  {
+   "text": "ganas.",
+   "type": "word",
+   "start": 19.5,
+   "end": 19.94
+  },
+  {
+   "text": "Y",
+   "type": "word",
+   "start": 20.34,
+   "end": 20.42
+  },
+  {
+   "text": "el",
+   "type": "word",
+   "start": 20.46,
+   "end": 20.5
+  },
+  {
+   "text": "tercero",
+   "type": "word",
+   "start": 20.58,
+   "end": 21.06
+  },
+  {
+   "text": "es",
+   "type": "word",
+   "start": 21.14,
+   "end": 21.22
+  },
+  {
+   "text": "el",
+   "type": "word",
+   "start": 21.3,
+   "end": 21.38
+  },
+  {
+   "text": "que",
+   "type": "word",
+   "start": 21.46,
+   "end": 21.54
+  },
+  {
+   "text": "nadie",
+   "type": "word",
+   "start": 21.7,
+   "end": 22.02
+  },
+  {
+   "text": "ve",
+   "type": "word",
+   "start": 22.1,
+   "end": 22.18
+  },
+  {
+   "text": "venir…",
+   "type": "word",
+   "start": 22.26,
+   "end": 23.06
+  },
+  {
+   "text": "Hacienda",
+   "type": "word",
+   "start": 23.14,
+   "end": 23.7
+  },
+  {
+   "text": "contraataca.",
+   "type": "word",
+   "start": 23.78,
+   "end": 24.66
+  },
+  {
+   "text": "La",
+   "type": "word",
+   "start": 25.22,
+   "end": 25.3
+  },
+  {
+   "text": "cuota",
+   "type": "word",
+   "start": 25.46,
+   "end": 25.7
+  },
+  {
+   "text": "de",
+   "type": "word",
+   "start": 25.78,
+   "end": 25.82
+  },
+  {
+   "text": "autónomos:",
+   "type": "word",
+   "start": 25.86,
+   "end": 26.82
+  },
+  {
+   "text": "el",
+   "type": "word",
+   "start": 26.86,
+   "end": 26.9
+  },
+  {
+   "text": "primer",
+   "type": "word",
+   "start": 26.98,
+   "end": 27.22
+  },
+  {
+   "text": "año,",
+   "type": "word",
+   "start": 27.3,
+   "end": 27.62
+  },
+  {
+   "text": "ochenta",
+   "type": "word",
+   "start": 27.7,
+   "end": 28.1
+  },
+  {
+   "text": "euros",
+   "type": "word",
+   "start": 28.26,
+   "end": 28.5
+  },
+  {
+   "text": "al",
+   "type": "word",
+   "start": 28.58,
+   "end": 28.66
+  },
+  {
+   "text": "mes.",
+   "type": "word",
+   "start": 28.78,
+   "end": 28.98
+  },
+  {
+   "text": "Después,",
+   "type": "word",
+   "start": 29.3,
+   "end": 29.94
+  },
+  {
+   "text": "depende",
+   "type": "word",
+   "start": 30.14,
+   "end": 30.38
+  },
+  {
+   "text": "de",
+   "type": "word",
+   "start": 30.42,
+   "end": 30.5
+  },
+  {
+   "text": "lo",
+   "type": "word",
+   "start": 30.54,
+   "end": 30.58
+  },
+  {
+   "text": "que",
+   "type": "word",
+   "start": 30.66,
+   "end": 30.74
+  },
+  {
+   "text": "ganes.",
+   "type": "word",
+   "start": 30.873,
+   "end": 31.42
+  },
+  {
+   "text": "Resultado:",
+   "type": "word",
+   "start": 31.7,
+   "end": 32.66
+  },
+  {
+   "text": "de",
+   "type": "word",
+   "start": 32.7,
+   "end": 32.74
+  },
+  {
+   "text": "mil",
+   "type": "word",
+   "start": 32.9,
+   "end": 32.98
+  },
+  {
+   "text": "doscientos",
+   "type": "word",
+   "start": 33.06,
+   "end": 33.54
+  },
+  {
+   "text": "diez,",
+   "type": "word",
+   "start": 33.62,
+   "end": 34.02
+  },
+  {
+   "text": "en",
+   "type": "word",
+   "start": 34.18,
+   "end": 34.26
+  },
+  {
+   "text": "este",
+   "type": "word",
+   "start": 34.38,
+   "end": 34.5
+  },
+  {
+   "text": "ejemplo",
+   "type": "word",
+   "start": 34.58,
+   "end": 34.9
+  },
+  {
+   "text": "te",
+   "type": "word",
+   "start": 34.98,
+   "end": 35.06
+  },
+  {
+   "text": "quedan",
+   "type": "word",
+   "start": 35.14,
+   "end": 35.38
+  },
+  {
+   "text": "unos",
+   "type": "word",
+   "start": 35.5,
+   "end": 35.62
+  },
+  {
+   "text": "setecientos",
+   "type": "word",
+   "start": 35.7,
+   "end": 36.34
+  },
+  {
+   "text": "cuarenta.",
+   "type": "word",
+   "start": 36.5,
+   "end": 37.54
+  },
+  {
+   "text": "La",
+   "type": "word",
+   "start": 37.62,
+   "end": 37.7
+  },
+  {
+   "text": "regla:",
+   "type": "word",
+   "start": 37.78,
+   "end": 38.5
+  },
+  {
+   "text": "cada",
+   "type": "word",
+   "start": 38.54,
+   "end": 38.74
+  },
+  {
+   "text": "vez",
+   "type": "word",
+   "start": 38.82,
+   "end": 38.9
+  },
+  {
+   "text": "que",
+   "type": "word",
+   "start": 38.94,
+   "end": 38.98
+  },
+  {
+   "text": "cobres,",
+   "type": "word",
+   "start": 39.06,
+   "end": 39.56
+  },
+  {
+   "text": "Aparta",
+   "type": "word",
+   "start": 39.82,
+   "end": 40.06
+  },
+  {
+   "text": "en",
+   "type": "word",
+   "start": 40.1,
+   "end": 40.18
+  },
+  {
+   "text": "otra",
+   "type": "word",
+   "start": 40.22,
+   "end": 40.42
+  },
+  {
+   "text": "cuenta",
+   "type": "word",
+   "start": 40.5,
+   "end": 40.82
+  },
+  {
+   "text": "el",
+   "type": "word",
+   "start": 40.9,
+   "end": 40.98
+  },
+  {
+   "text": "IVA",
+   "type": "word",
+   "start": 41.06,
+   "end": 41.21
+  },
+  {
+   "text": "entero",
+   "type": "word",
+   "start": 41.3,
+   "end": 41.54
+  },
+  {
+   "text": "y",
+   "type": "word",
+   "start": 41.78,
+   "end": 41.86
+  },
+  {
+   "text": "un",
+   "type": "word",
+   "start": 41.94,
+   "end": 42.02
+  },
+  {
+   "text": "trozo",
+   "type": "word",
+   "start": 42.14,
+   "end": 42.42
+  },
+  {
+   "text": "para",
+   "type": "word",
+   "start": 42.5,
+   "end": 42.66
+  },
+  {
+   "text": "el",
+   "type": "word",
+   "start": 42.74,
+   "end": 42.82
+  },
+  {
+   "text": "I-R-P-F.",
+   "type": "word",
+   "start": 42.98,
+   "end": 43.96
+  },
+  {
+   "text": "Ese",
+   "type": "word",
+   "start": 44.37,
+   "end": 44.57
+  },
+  {
+   "text": "dinero",
+   "type": "word",
+   "start": 44.65,
+   "end": 45.05
+  },
+  {
+   "text": "no",
+   "type": "word",
+   "start": 45.29,
+   "end": 45.37
+  },
+  {
+   "text": "se",
+   "type": "word",
+   "start": 45.53,
+   "end": 45.69
+  },
+  {
+   "text": "toca.",
+   "type": "word",
+   "start": 45.797,
+   "end": 46.29
+  },
+  {
+   "text": "¿Quieres",
+   "type": "word",
+   "start": 46.57,
+   "end": 46.81
+  },
+  {
+   "text": "saber",
+   "type": "word",
+   "start": 46.89,
+   "end": 47.13
+  },
+  {
+   "text": "cuánto",
+   "type": "word",
+   "start": 47.21,
+   "end": 47.53
+  },
+  {
+   "text": "pagarás",
+   "type": "word",
+   "start": 47.61,
+   "end": 47.93
+  },
+  {
+   "text": "de",
+   "type": "word",
+   "start": 47.97,
+   "end": 48.01
+  },
+  {
+   "text": "cuota",
+   "type": "word",
+   "start": 48.09,
+   "end": 48.33
+  },
+  {
+   "text": "después",
+   "type": "word",
+   "start": 48.41,
+   "end": 48.73
+  },
+  {
+   "text": "del",
+   "type": "word",
+   "start": 48.81,
+   "end": 48.89
+  },
+  {
+   "text": "primer",
+   "type": "word",
+   "start": 49.01,
+   "end": 49.13
+  },
+  {
+   "text": "año?",
+   "type": "word",
+   "start": 49.21,
+   "end": 49.77
+  },
+  {
+   "text": "Escribe",
+   "type": "word",
+   "start": 49.81,
+   "end": 50.25
+  },
+  {
+   "text": "CUOTA",
+   "type": "word",
+   "start": 50.41,
+   "end": 50.97
+  },
+  {
+   "text": "en",
+   "type": "word",
+   "start": 51.05,
+   "end": 51.13
+  },
+  {
+   "text": "comentarios.",
+   "type": "word",
+   "start": 51.21,
+   "end": 52.09
+  }
+ ]
+}
