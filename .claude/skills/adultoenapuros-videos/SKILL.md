@@ -15,19 +15,41 @@ Responde siempre en español.
 2. **Aviso en todos los vídeos:** «Contenido educativo. No es asesoramiento financiero.» (el motor lo pinta abajo).
 3. **No recomendar productos concretos** (bancos, fondos, brokers) ni dar consejo financiero personalizado.
 4. **Datos comprobados:** cifras, porcentajes, plazos y normas se verifican en fuentes oficiales (Agencia Tributaria `sede.agenciatributaria.gob.es`, BOE, Seguridad Social) con fecha de hoy. Si un dato depende del caso, se dice («depende de tu convenio»). Ojo con prórrogas y derogaciones recientes.
-5. **Sin copyright:** nada de personajes, música ni marcas ajenas (ni el Grinch, ni Disney, etc.). Disfraces y personajes originales.
+5. **Sin copyright:** nada de personajes, música ni marcas ajenas (ni el Grinch, ni Disney, etc.). Disfraces y personajes originales. Nombrar a un personaje en un chiste (voz o subtítulos) sí se puede, pero **nunca en el título, los hashtags ni la miniatura**, y sin dibujarlo parecido al original.
 6. **ElevenLabs solo para voces.** Imágenes, vídeo, música o efectos con ElevenLabs gastan créditos: preguntar antes. El plan es gratuito (10.000 créditos/mes): guiones ajustados y di cuántos créditos gastaste.
 7. Nunca metas contraseñas ni crees cuentas: eso lo hace el usuario.
 
 ## Tono y guion
 
-- Divertido y fácil: analogías del día a día, humor, cero jerga sin explicar. Como un amigo que te lo cuenta tomando algo. Explicaciones directas (nada de «elige A o B»).
+- Divertido y fácil: analogías del día a día, humor, cero jerga sin explicar. Como un amigo que te lo cuenta tomando algo. Explicaciones directas: se pueden comparar opciones, pero el vídeo da la respuesta, no termina en «tú eliges».
 - **30–45 s** (75–110 palabras). Si da para más, dos vídeos.
 - **El tema tiene que quedar claro en el segundo 0**: gancho en los 3 primeros segundos (pregunta o situación que duela) y un título en pantalla desde el primer fotograma.
 - Una idea por plano, algo cambia en pantalla cada 2–4 s. Paga lo que promete el gancho.
 - Cierre ~2 s: «Guárdalo» / «Sígueme» + frase ligada al tema.
 - **Chistes frikis:** intenta meter 1 guiño por vídeo (2 como mucho) a Star Wars, El Señor de los Anillos, Vengadores o Harry Potter. **Solo de palabra o en subtítulos**, con frases propias («Thanos chasquea los dedos… y adiós a media nómina»): nunca dibujar a los personajes ni sus trajes u objetos, imitar voces, copiar diálogos ni usar su música (regla 5). Tiene que entenderse sin haber visto la saga y no tapar la explicación.
 - Siglas que se deletrean, con guiones en el texto de la voz: «I-R-P-F».
+- Guarda cada guion en `guiones/<tema>.md` (estado, fuentes y datos por comprobar), para que lo vea también el socio.
+
+### Lo que funciona (análisis de los 6 primeros vídeos, 19/12/2026)
+
+- **Modelo a copiar: el vídeo de oro, acciones o ETF.** Retuvo el 81 % del vídeo de media, frente al 50–65 % del resto, y es el que más se guarda. Su estructura:
+  1. Una decisión con una cifra concreta («tienes 1.000 €…»).
+  2. Varias opciones que se comparan.
+  3. La respuesta al final.
+  4. Una regla corta que merece guardarse.
+- **Ganchos:** entre el 50 y el 59 % se quedan. Mejoran con:
+  - una pregunta directa sobre el dinero de quien mira («¿Por qué **tu** paga extra es tan pequeña?»);
+  - el problema escrito en grande en el primer fotograma;
+  - la voz desde el segundo 0, sin silencio;
+  - algo moviéndose desde el principio.
+- Hacia el segundo 15–20, un aviso para que no se vayan («y lo último es lo que casi nadie sabe…»).
+- **Comentarios:** casi ninguno. Cierra con una pregunta concreta («¿Cuánto te quitan a ti de IRPF? Te leo»), no solo «sígueme».
+- **La inversión es el tema más buscado** (en TikTok se busca «invertir en acciones en España»).
+- La paga extra prometía «3 motivos» y no retuvo: enumerar no basta, tiene que haber una decisión que resolver.
+
+## Ideas y calendario
+
+Las fechas clave del año, los plazos de los autónomos y las ideas pendientes están en `ideas-y-fechas.md`. Al proponer ideas o cuando el usuario proponga una fecha, avisa de lo que se acerca («para esa fecha está la Semana Santa, podríamos hablar de…»).
 
 ## Estilo visual (2,5D)
 
@@ -36,6 +58,8 @@ Responde siempre en español.
 - Los personajes son recortes 2D tipo pegatina dentro de escenarios 3D (Three.js): sets `salon`, `estudio`, `oficina` (`E.SETS`), cámara que se mueve, monedas/tarjetas 3D, luces.
 - Subtítulos palabra a palabra arriba, aviso abajo, barra de progreso: los pone el motor.
 - Que nada tape caras, subtítulos ni carteles. **Revisa siempre hojas de capturas** antes de dar un vídeo por bueno.
+- **No cambies el diseño de Alex y Lucía.** El 18/12/2026 se probaron los estilos cómic, chibi y plano y se descartaron. Los secundarios nuevos van en el mismo estilo.
+- **Zona segura de TikTok** en los vídeos nuevos: aviso arriba y nada importante en la franja de abajo.
 
 ## Cómo está montado el repo
 
@@ -70,6 +94,9 @@ Requisitos: Node, FFmpeg, `cd toon3d; npm install` (ver `README.md`).
 - El vídeo se sube primero a Google Drive (compartido «cualquiera con el enlace»); se le da a Metricool el enlace `/view` en la primera publicación y luego se reutiliza la URL de `static.metricool.com` que devuelve para las otras dos.
 - Pie: gancho en 1–2 frases + «📌 Guárdalo…» + aviso educativo + 6–8 hashtags (#finanzaspersonales #educacionfinanciera #adultoenapuros + los del tema).
 - Después de crear/cambiar publicaciones, compruébalas con `getScheduledPosts`.
+- **YouTube Shorts es la red principal** (unas 7.600 visualizaciones en la primera semana, frente a 5.200 en Instagram y 460 en TikTok). Títulos de YouTube: pregunta con cifra (p. ej., «¿1.000 € en oro, acciones o ETF?»).
+- Metricool **no trae bien los datos de YouTube**: para analizar, pide capturas de YouTube Studio (Estadísticas → Modo avanzado → Contenido).
+- En la descripción de TikTok, mete las palabras que busca la gente (p. ej., «invertir en acciones en España»).
 
 ## Revisar si un vídeo dice la verdad
 
