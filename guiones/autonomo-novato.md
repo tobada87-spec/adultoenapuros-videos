@@ -1,35 +1,39 @@
-# Autónomo novato: ese dinero NO es tuyo — BORRADOR
+# Autónomo novato: ¿cuánto de tu factura es TUYO? — BORRADOR v2
 
-Estado: borrador (18/12/2026). Al usuario no le convence al 100 %: está pensándolo. No grabar la voz sin su OK.
-Publicación prevista: jueves 21 de enero de 2027 (antes de que acabe el plazo del 4.º trimestre, el 1 de febrero).
+Estado: borrador v2 (19/12/2026). El usuario aprobó el enfoque (decisión con cifra, tres opciones, regla final) y el chiste «Hacienda contraataca» en un cine. Falta el OK final al guion antes de grabar la voz.
+Publicación prevista: jueves 21 de enero de 2027 (antes de que acabe el plazo del 4T, el 1 de febrero). La parte 2 (tramos de la cuota) va unos días después.
 
-Título en pantalla desde el primer segundo: «AUTÓNOMO NOVATO: ese dinero NO es tuyo»
+Título en pantalla desde el primer fotograma: «1.210 € — ¿CUÁNTO ES TUYO?», con las opciones **A) 1.210 € · B) 1.000 € · C) 736 €**
 
 | # | Voz (Dani) | En pantalla |
 |---|---|---|
-| 1 | «Te haces autónomo, cobras tu primera factura… y te crees millonario. Error.» | Alex con gafas de sol entre billetes; sello «ERROR» |
-| 2 | «Facturas mil euros, más un 21 % de I-V-A: te entran mil doscientos diez.» | Factura: 1.000 € + IVA 21 % = 1.210 € |
-| 3 | «Pero esos doscientos diez no son tuyos.» | Lucía señala los 210 €, que se vuelven grises |
-| 4 | «Con el I-V-A, Hacienda es como los duendes de Gringotts: te lo dejan tener, pero siempre vuelven a por él.» | Personaje de Hacienda (nuestro) asoma con lupa mirando los 210 €. No dibujar duendes. |
-| 5 | «Cada trimestre se lo devuelves.» | Las monedas vuelan a la oficina de Hacienda |
-| 6 | «Y de lo que ganas, Hacienda también se lleva su parte de I-R-P-F. Cuánto, depende de tu caso.» | Tarta de lo que ganas; Hacienda corta un trozo |
-| 7 | «Además, cada mes, la cuota de autónomos. El primer año, en general, ochenta euros.» | Calendario «80 €/mes», nota «tarifa plana» |
-| 8 | «El truco: abre una segunda cuenta solo para Hacienda. Cada vez que cobres, aparta ahí el I-V-A y un pellizco para el I-R-P-F.» | Dos huchas: «MÍO» y «HACIENDA» |
-| 9 | «Y ese dinero no se toca. Ni para las rebajas.» | Alex intenta meter la mano en la hucha; Lucía se la cierra |
-| 10 | «Ojo: el último trimestre se presenta hasta el 1 de febrero.» | 📅 «Hasta el 1 de febrero» |
-| 11 | «Guárdalo y pásaselo a ese amigo que se acaba de hacer autónomo.» | 📌 Guárdalo |
+| 1 | «Primera factura de autónomo: te entran mil doscientos diez euros. ¿Cuánto te puedes gastar?» | Alex con la factura; aparecen las opciones A, B y C |
+| 2 | «Primer mordisco: doscientos diez son de I-V-A. No son tuyos: se los das a Hacienda cada trimestre.» | –210 €; la moneda vuela a la oficina de Hacienda |
+| 3 | «Segundo: el I-R-P-F. Cada trimestre adelantas, en general, un veinte por ciento de lo que ganas.» | –184 € |
+| 4 | «Y el tercero es el que nadie ve venir… Hacienda contraataca.» | **Decorado de cine**: Alex en la butaca con palomitas; en la pantalla, fondo negro con estrellas y «HACIENDA CONTRAATACA» en letras amarillas (tipografía nuestra, sin perspectiva ni música de la película). A Alex se le caen las palomitas. Golpe dramático propio. Es el aviso para que no se vayan, hacia el segundo 18. |
+| 5 | «La cuota de autónomos: el primer año, ochenta euros al mes. Después, depende de lo que ganes… y eso te lo cuento en la parte 2.» | –80 € con el calendario; cartel «PARTE 2 👀» |
+| 6 | «Resultado: de mil doscientos diez, en este ejemplo te quedan unos setecientos cuarenta.» | Se ilumina la opción C) 736 €; Alex cae sentado |
+| 7 | «La regla: cada vez que cobres, aparta en otra cuenta el I-V-A entero y un trozo para el I-R-P-F. Ese dinero no se toca.» | Tarjeta «📌 LA REGLA DEL AUTÓNOMO»: IVA → fuera entero · IRPF → aparta un trozo · Cuota → cada mes |
+| 8 | «¿Eres autónomo? ¿Cuánto apartas tú? Te leo en comentarios.» | Pregunta grande con 💬 |
 
-Unas 110 palabras (unos 43 s).
+Letra pequeña en pantalla: «Ejemplo: cliente particular, tarifa plana y sin otros gastos. Tu caso puede variar.»
+Cuentas: 1.210 − 210 (IVA) − 184 (20 % de 1.000 − 80) − 80 (cuota) = 736 €.
+Unas 120 palabras (~45–48 s).
 
-## Chistes descartados por el usuario
-Anillo Único, escudo de los Vengadores, «no es el dinero que estás buscando», táper de tu madre. El giratiempo de Hermione quedó como alternativa; el usuario eligió los duendes.
+Título de YouTube: «Tu factura de autónomo: ¿cuánto es TUYO? 🤔 #shorts». En el texto de la publicación: el plazo del 4T acaba el 1 de febrero. «Star Wars» no va en el título ni en los hashtags.
+
+## Chistes
+- Elegido: «Hacienda contraataca» (Star Wars) en el cine, con la versión segura: sin logotipo, tipografía, perspectiva, frases ni música de la película. El usuario decidió usar la imagen sabiendo el riesgo (bajo).
+- Descartados: Anillo Único, escudo de los Vengadores, «no es el dinero que estás buscando», táper de tu madre. Gringotts quedó fuera para no pasar de 45 s.
 
 ## Comprobar antes de grabar
-- Tarifa plana de 80 €/mes en 2027: Real Decreto-ley 46/2026, de 15 de diciembre (mirar el texto del BOE).
-- Plazo del 4T de 2026: el 30 de enero de 2027 cae en sábado, así que pasa al lunes 1 de febrero (mirar el calendario de la AEAT). Domiciliando, el plazo acaba antes.
-- IVA general 21 %.
-- Fuera a propósito: la retención del 15 % (7 % los primeros años) al facturar a empresas. Posible segunda parte.
+- Pago fraccionado del modelo 130: 20 % del rendimiento neto (ingresos − gastos). Obligatorio si menos del 70 % de los ingresos llevan retención.
+- Con cliente particular no hay retención.
+- Tarifa plana de 80 €/mes en 2027: Real Decreto-ley 46/2026 (mirar el BOE).
+- Plazo del 4T de 2026: hasta el lunes 1 de febrero de 2027 (el 30 de enero cae en sábado). Domiciliando, acaba antes.
 
-## Notas
-- «Gringotts» no va en el título ni en los hashtags.
-- Zona segura de TikTok: aviso arriba, nada clave abajo.
+## Parte 2 (idea)
+«¿Cuánto pagas de cuota si ganas 1.000, 2.000 o 3.000 € al mes?»:
+- Tarifa plana el primer año, ampliable otro si ganas menos que el SMI.
+- Después, tramos según los rendimientos reales (aprox. de unos 200 € a casi 600 €; en 2027 se mantienen las tablas de 2026, comprobar en el BOE).
+- Regularización al final del año.
