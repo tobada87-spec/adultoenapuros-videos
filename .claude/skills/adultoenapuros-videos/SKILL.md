@@ -90,10 +90,12 @@ Requisitos: Node, FFmpeg, `cd toon3d; npm install` (ver `README.md`).
 
 ## Publicar (solo con OK)
 
-- Con el conector de **Metricool**: Instagram Reel 10:00, TikTok 12:00, YouTube Short 16:00 (hora de Madrid; horario elegido el 13/12/2026 según las «mejores horas» de Metricool; revisar cuando haya datos propios). YouTube: no hecho para niños, categoría Educación. TikTok: marcar contenido generado con IA.
-- El vídeo se sube primero a Google Drive (compartido «cualquiera con el enlace»); se le da a Metricool el enlace `/view` en la primera publicación y luego se reutiliza la URL de `static.metricool.com` que devuelve para las otras dos.
+- **Dónde (desde el 21/12/2026, por el límite gratis de Metricool):** TikTok con el conector de **Metricool**; YouTube e Instagram con el conector de **Postiz** (integraciones «Adulto En Apuros» de YouTube y «adultoenapuros» de Instagram).
+- Horas (Madrid): Instagram Reel 10:00, TikTok 12:00, YouTube Short 16:00 (elegidas el 13/12/2026 según las «mejores horas» de Metricool; revisar cuando haya datos propios). Postiz trabaja en UTC.
+- YouTube: no hecho para niños (Postiz no tiene categoría). TikTok: marcar contenido generado con IA. Instagram en Postiz: `post_type` «post» con vídeo = reel.
+- El vídeo se sube primero a Google Drive (compartido «cualquiera con el enlace»); se le da a Metricool el enlace `/view` en la publicación de TikTok, y la URL de `static.metricool.com` que devuelve se pasa a Postiz con `uploadFromUrlTool` para YouTube e Instagram.
 - Pie: gancho en 1–2 frases + «📌 Guárdalo…» + aviso educativo + 6–8 hashtags (#finanzaspersonales #educacionfinanciera #adultoenapuros + los del tema).
-- Después de crear/cambiar publicaciones, compruébalas con `getScheduledPosts`.
+- Después de crear/cambiar publicaciones, compruébalas (`getScheduledPosts` en Metricool, `postsListTool` en Postiz).
 - **YouTube Shorts es la red principal** (unas 7.600 visualizaciones en la primera semana, frente a 5.200 en Instagram y 460 en TikTok). Títulos de YouTube: pregunta con cifra (p. ej., «¿1.000 € en oro, acciones o ETF?»).
 - Metricool **no trae bien los datos de YouTube**: para analizar, pide capturas de YouTube Studio (Estadísticas → Modo avanzado → Contenido).
 - En la descripción de TikTok, mete las palabras que busca la gente (p. ej., «invertir en acciones en España»).
