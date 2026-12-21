@@ -45,12 +45,20 @@ function group(at) { const g = new THREE.Group(); g.position.copy(at); scene.add
   mk(new THREE.PlaneGeometry(16, 9), new THREE.MeshStandardMaterial({ map: gradTex('#11163a', '#2c3672'), roughness: 1 }), [4.6, 4.5, 2], [0, -Math.PI / 2, 0], g);
   mk(new THREE.BoxGeometry(16, .18, .08), mat('#1a2046'), [0, .09, -3.55], [0, 0, 0], g);
   mk(new THREE.CylinderGeometry(2.3, 2.3, .03, 64), mat('#1f8f78', .95), [.1, .016, .2], [0, 0, 0], g);
+  // colores del sofá: [asiento, respaldo, brazos, cojín 1, cojín 2] (?sofa=x para probar)
+  const SOFAS = {
+    azul: ['#3c4a80', '#35427a', '#33407a', '#ffb02e', '#ff6b6b'],
+    mostaza: ['#d9982a', '#cc8b22', '#c4831f', '#4dabf7', '#ff6b6b'],
+    crema: ['#e6dac4', '#dccfb6', '#d4c6ab', '#ffb02e', '#ff6b6b'],
+    salvia: ['#93b38e', '#88a883', '#80a07b', '#ffb02e', '#ff6b6b'],
+  };
+  const SC = SOFAS[new URLSearchParams(location.search).get('sofa')] || SOFAS.crema; // crema elegido el 21/12/2026 (el azul se perdía con la pared)
   const sofa = new THREE.Group(); sofa.position.set(-.6, 0, -2.75); g.add(sofa);
-  mk(E.rbox(3.6, .55, 1.1, .18), mat('#3c4a80'), [0, .55, 0], [0, 0, 0], sofa);
-  mk(E.rbox(3.6, 1.0, .35, .16), mat('#35427a'), [0, 1.1, -.4], [0, 0, 0], sofa);
-  for (const s of [-1, 1]) mk(E.rbox(.4, .85, 1.15, .16), mat('#33407a'), [s * 1.85, .7, 0], [0, 0, 0], sofa);
-  mk(E.rbox(.75, .6, .22, .1), mat('#ffb02e'), [-1.1, 1.05, -.18], [-.2, .15, .1], sofa);
-  mk(E.rbox(.7, .55, .2, .1), mat('#ff6b6b'), [1.15, 1.0, -.2], [-.2, -.2, -.08], sofa);
+  mk(E.rbox(3.6, .55, 1.1, .18), mat(SC[0]), [0, .55, 0], [0, 0, 0], sofa);
+  mk(E.rbox(3.6, 1.0, .35, .16), mat(SC[1]), [0, 1.1, -.4], [0, 0, 0], sofa);
+  for (const s of [-1, 1]) mk(E.rbox(.4, .85, 1.15, .16), mat(SC[2]), [s * 1.85, .7, 0], [0, 0, 0], sofa);
+  mk(E.rbox(.75, .6, .22, .1), mat(SC[3]), [-1.1, 1.05, -.18], [-.2, .15, .1], sofa);
+  mk(E.rbox(.7, .55, .2, .1), mat(SC[4]), [1.15, 1.0, -.2], [-.2, -.2, -.08], sofa);
   mk(new THREE.CylinderGeometry(.3, .35, .06, 32), mat('#1c2036'), [2.5, .03, -2.6], [0, 0, 0], g);
   mk(new THREE.CylinderGeometry(.035, .035, 3.0, 12), mat('#1c2036'), [2.5, 1.5, -2.6], [0, 0, 0], g);
   mk(new THREE.CylinderGeometry(.32, .5, .55, 32, 1, true), mat('#ffe8a3', .6, { emissive: '#ffcf70', emissiveIntensity: 1.2, side: THREE.DoubleSide }), [2.5, 3.15, -2.6], [0, 0, 0], g);
