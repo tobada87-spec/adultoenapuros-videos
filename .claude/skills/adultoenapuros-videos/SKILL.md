@@ -67,6 +67,7 @@ Las fechas clave del año, los plazos de los autónomos y las ideas pendientes e
 |---|---|
 | `toon3d/engine25.js` | Motor (`window.E`): `E.shots`, `E.put`, `E.card`, `E.title`, `E.stamp`, `E.tag`, `E.coin`, `E.stack`, `E.burst`, `E.officeSign`, `E.w(palabra, n)`… |
 | `toon3d/salon2.js` | Decorado del salón (desde el 22/12/2026) y desenfoque del fondo. El anterior sigue con `?salon=viejo`. |
+| `toon3d/sets2.js` | Decorados de oficina y estudio (desde el 22/12/2026). Los anteriores siguen con `?sets=viejo`. |
 | `toon3d/lib2d.js` | Dibujo 2D y personajes (`CAST`, `toon`, `text`, `pill`, `rrect`…). Se regenera con `build25.ps1`. |
 | `toon3d/sc_<id>.js` | Un vídeo = un archivo: cámara (`E.shots`), objetos, y qué pasa en cada fotograma. **Copia el más parecido** (`sc_paga.js`, `sc_nomina.js`, `sc_pres.js`, `sc_etf.js`, `sc_irpf1/2.js`). |
 | `toon3d/voz/daniNN.mp3` + `wordsNN.json` | Voz original y tiempos de cada palabra (`{"words":[{"text","type":"word","start","end"}]}`). |

@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { buildSalon, makeDof } from './salon2.js';
+import { buildOficina, buildEstudio } from './sets2.js';
 
 const RW = 1080, RH = 1920;
 const out = document.getElementById('c');
@@ -44,7 +45,7 @@ const SOFAS = {
   salvia: ['#93b38e', '#88a883', '#80a07b', '#ffb02e', '#ff6b6b'],
 };
 const SC = SOFAS[new URLSearchParams(location.search).get('sofa')] || SOFAS.crema; // crema elegido el 21/12/2026 (el azul se perdía con la pared)
-const SALON2 = new URLSearchParams(location.search).get('salon') !== 'viejo'; // decorado mejorado, fijo desde el 22/12/2026 (?salon=viejo para el anterior)
+const SALON2 = new URLSearchParams(location.search).get('salon') !== 'viejo' && !/loteria/.test(location.pathname); // decorado mejorado, fijo desde el 22/12/2026 (?salon=viejo para el anterior; la lotería usa piezas del anterior)
 E.salon = group(SETS.salon);
 if (SALON2) buildSalon(E.salon, { mk, rbox: E.rbox, renderer, sofaCols: SC });
 else { // salón
@@ -84,9 +85,12 @@ E.xmasTree = (x, z) => { // árbol de Navidad en el salón
   for (let i = 0; i < 18; i++) { const y = .55 + (i / 18) * 1.8, r = 1.0 - (i / 18) * .82, a = i * 2.4; mk(new THREE.SphereGeometry(.06, 10, 8), mat(cols[i % 4], .3, { emissive: cols[i % 4], emissiveIntensity: 1.2 }), [Math.cos(a) * r * .8, y, Math.sin(a) * r * .8], [0, 0, 0], g); }
   return g;
 };
+const SETS2 = new URLSearchParams(location.search).get('sets') !== 'viejo'; // oficina y estudio mejorados, fijos desde el 22/12/2026 (?sets=viejo para los anteriores)
+E.oficina = group(SETS.oficina); E.estudio = group(SETS.estudio);
+if (SETS2) { buildOficina(E.oficina, { mk, rbox: E.rbox, renderer }); buildEstudio(E.estudio, { mk, rbox: E.rbox, renderer }); }
 // oficina
-{
-  const g = group(SETS.oficina); E.oficina = g;
+if (!SETS2) {
+  const g = E.oficina;
   mk(new THREE.PlaneGeometry(16, 16), mat('#2c3550', .95), [0, 0, 0], [-Math.PI / 2, 0, 0], g);
   mk(new THREE.PlaneGeometry(16, 9), new THREE.MeshStandardMaterial({ map: gradTex('#1a2238', '#43557e'), roughness: 1 }), [0, 4.5, -3.6], [0, 0, 0], g);
   mk(new THREE.PlaneGeometry(16, 9), new THREE.MeshStandardMaterial({ map: gradTex('#151b30', '#38476b'), roughness: 1 }), [-4.6, 4.5, 2], [0, Math.PI / 2, 0], g);
@@ -111,8 +115,8 @@ E.xmasTree = (x, z) => { // árbol de Navidad en el salón
   mk(new THREE.CylinderGeometry(.42, .42, .06, 40), mat('#f8f9fa', .5), [-1.6, 3.6, -3.56], [Math.PI / 2, 0, 0], g);
 }
 // estudio (plató infinito)
-{
-  const g = group(SETS.estudio); E.estudio = g;
+if (!SETS2) {
+  const g = E.estudio;
   const floorTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 512; const x = c.getContext('2d'); const gr = x.createRadialGradient(256, 256, 10, 256, 256, 256); gr.addColorStop(0, '#3a4596'); gr.addColorStop(1, '#141938'); x.fillStyle = gr; x.fillRect(0, 0, 512, 512); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
   mk(new THREE.CircleGeometry(14, 64), new THREE.MeshStandardMaterial({ map: floorTex, roughness: .9 }), [0, 0, 0], [-Math.PI / 2, 0, 0], g);
   const back = mk(new THREE.CylinderGeometry(14, 14, 16, 64, 1, true, Math.PI * .5, Math.PI), new THREE.MeshStandardMaterial({ map: gradTex('#090b1e', '#20285c'), side: THREE.BackSide, roughness: 1 }), [0, 8, 0], [0, 0, 0], g);
@@ -323,18 +327,20 @@ E.dim = (k, a = .45) => { if (k > 0) { ctx.fillStyle = `rgba(6,8,24,${a * k})`; 
 let SCRIPT = null; E.start = s => { SCRIPT = s; window.ready = true; frame(s.preview ?? 1); };
 const acc = document.createElement('canvas'); acc.width = RW; acc.height = RH; const actx = acc.getContext('2d');
 let DOF = null, SUBS = 3, FPSO = 30;
-function render3D(t) {
+function render3D(t, sub = 0) { // sub: subfotograma (la profundidad del desenfoque se calcula solo en el primero)
   scene.traverse(o => { if (o.userData.auto) o.visible = false; });
   for (const c of Object.values(CUTS)) c.mesh.visible = false;
   cameraAt(t); SCRIPT.update(t);
+  if (SALON2 || SETS2) for (const n of ['salon', 'oficina', 'estudio']) E[n].visible = n === curSet; // no pintar ni iluminar los decorados que no se ven
   for (const c of Object.values(CUTS)) if (c.mesh.visible) c.mesh.rotation.y = Math.atan2(camera.position.x - c.mesh.position.x, camera.position.z - c.mesh.position.z) * .85;
   for (const c of CARDS) if (c.billboard && c.mesh.visible) c.mesh.quaternion.copy(camera.quaternion);
   renderer.render(scene, camera);
-  if (SALON2 && curSet === 'salon') { DOF = DOF || makeDof(renderer, scene, camera, RW, RH); DOF(camera.position.z + 3.6); }
+  const blur = curSet === 'salon' ? SALON2 && [1, 3.4] : SETS2 && { oficina: [2.3, 3.5, 1.6], estudio: [4, 9] }[curSet]; // desenfoque: desde y hasta qué distancia por detrás del centro
+  if (blur) { DOF = DOF || makeDof(renderer, scene, camera, RW, RH); DOF(camera.position.z + blur[0], camera.position.z + blur[1], blur[2], !sub); }
 }
 function frame(t) {
   actx.clearRect(0, 0, RW, RH);
-  for (let k = 0; k < SUBS; k++) { render3D(clamp(t + ((k + .5) / SUBS - .5) * .5 / FPSO, 0, VDUR)); actx.globalAlpha = 1 / (k + 1); actx.drawImage(renderer.domElement, 0, 0); }
+  for (let k = 0; k < SUBS; k++) { render3D(clamp(t + ((k + .5) / SUBS - .5) * .5 / FPSO, 0, VDUR), k); actx.globalAlpha = 1 / (k + 1); actx.drawImage(renderer.domElement, 0, 0); }
   actx.globalAlpha = 1;
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.clearRect(0, 0, RW, RH); ctx.drawImage(acc, 0, 0);
   vignette();

@@ -2,8 +2,8 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
-const rnd = seed => { let s = seed; return () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; };
-function canvasTex(w, h, draw, { srgb = true, rep = null } = {}) {
+export const rnd = seed => { let s = seed; return () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; };
+export function canvasTex(w, h, draw, { srgb = true, rep = null } = {}) {
   const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
   const t = new THREE.CanvasTexture(c); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
   if (rep) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...rep); } return t;
@@ -123,14 +123,14 @@ export function makeDof(renderer, scene, camera, W, H) {
     fragmentShader: `varying vec2 u; uniform sampler2D c, d; uniform float n, f, a, b, R; uniform vec2 px;
       float coc(vec2 p){ float z = texture2D(d, p).x; float e = n * f / (f - z * (f - n)); return smoothstep(a, b, e); }
       void main(){ float k = coc(u); vec3 s = texture2D(c, u).rgb; float w = 1.;
-        if (k > .01) for (int i = 1; i < 40; i++) { float q = float(i), r = sqrt(q / 40.) * R * k, t = q * 2.39996; vec2 p = u + vec2(cos(t), sin(t)) * r * px; float v = coc(p) > .01 ? 1. : 0.; s += texture2D(c, p).rgb * v; w += v; }
+        if (k > .01) for (int i = 1; i < 24; i++) { float q = float(i), r = sqrt(q / 24.) * R * k, t = q * 2.39996; vec2 p = u + vec2(cos(t), sin(t)) * r * px; float v = coc(p) > .01 ? 1. : 0.; s += texture2D(c, p).rgb * v; w += v; }
         gl_FragColor = vec4(s / w, 1.); }`,
   });
   const qs = new THREE.Scene(), qc = new THREE.Camera(); const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), m); quad.frustumCulled = false; qs.add(quad);
-  return wallDist => { // después de renderer.render(scene, camera)
+  return (near, far, radius = 4.5, newDepth = true) => { // después de renderer.render(scene, camera)
     renderer.copyFramebufferToTexture(col);
-    const au = renderer.shadowMap.autoUpdate; renderer.shadowMap.autoUpdate = false; renderer.setRenderTarget(rt); renderer.render(scene, camera); renderer.setRenderTarget(null); renderer.shadowMap.autoUpdate = au;
-    m.uniforms.n.value = camera.near; m.uniforms.f.value = camera.far; m.uniforms.a.value = wallDist - 2.6; m.uniforms.b.value = wallDist - .2;
+    if (newDepth) { const au = renderer.shadowMap.autoUpdate; renderer.shadowMap.autoUpdate = false; renderer.setRenderTarget(rt); renderer.render(scene, camera); renderer.setRenderTarget(null); renderer.shadowMap.autoUpdate = au; }
+    m.uniforms.n.value = camera.near; m.uniforms.f.value = camera.far; m.uniforms.a.value = near; m.uniforms.b.value = far; m.uniforms.R.value = radius;
     renderer.render(qs, qc);
   };
 }
