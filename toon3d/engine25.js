@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { buildSalon, makeDof } from './salon2.js';
+import { usarPersonajes } from './personajes2.js';
 import { buildOficina, buildEstudio } from './sets2.js';
 
 const RW = 1080, RH = 1920;
@@ -130,9 +131,12 @@ E.useSet = name => { curSet = name; const o = SETS[name]; key.position.copy(o).a
 E.useSet('salon');
 
 // ---------- recortes 2D (personajes) ----------
-const CW = 900, CHh = 1250, FEET = 1210, PXU = 340, TS = 1.45;
+const CW = 1040, CHh = 1250, FEET = 1210, PXU = 340, TS = 1.45;
 const sil = document.createElement('canvas'); sil.width = CW; sil.height = CHh; const sg = sil.getContext('2d');
 const CUTS = {};
+const TOON2 = new URLSearchParams(location.search).get('personajes') !== 'viejo'; // personajes mejorados (los de antes: ?personajes=viejo)
+const VOICE = TOON2 ? usarPersonajes() : null;
+const footTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, 'rgba(4,6,20,.75)'); g.addColorStop(.5, 'rgba(4,6,20,.4)'); g.addColorStop(1, 'rgba(4,6,20,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();
 function makeCut(who) {
   const cv2 = document.createElement('canvas'); cv2.width = CW; cv2.height = CHh;
   const tex = new THREE.CanvasTexture(cv2); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
@@ -140,6 +144,7 @@ function makeCut(who) {
   const m = new THREE.MeshStandardMaterial({ map: tex, transparent: true, alphaTest: .5, roughness: .9, side: THREE.DoubleSide });
   const mesh = new THREE.Mesh(geo, m); mesh.castShadow = true;
   mesh.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: tex, alphaTest: .5 });
+  if (TOON2) { const f = new THREE.Mesh(new THREE.PlaneGeometry(1.25, .62), new THREE.MeshBasicMaterial({ map: footTex, transparent: true, depthWrite: false })); f.rotation.x = -Math.PI / 2; f.position.set(0, .045, .02); f.renderOrder = -1; mesh.add(f); } // sombra bajo los pies
   scene.add(mesh); return CUTS[who] = { who, cv2, g2: cv2.getContext('2d'), tex, mesh };
 }
 function paintCut(c, o) {
@@ -351,9 +356,9 @@ function frame(t) {
   text('@adultoenapuros', 540, up ? 176 : 1782, 34, up ? 'rgba(255,255,255,.8)' : 'rgba(255,255,255,0.55)', { weight: 700, stroke: up ? 6 : 0 });
   text('Contenido educativo. No es asesoramiento financiero.', 540, up ? 222 : 1826, up ? 30 : 27, up ? 'rgba(255,255,255,.92)' : 'rgba(255,255,255,0.65)', { weight: 600, stroke: up ? 6 : 0 });
 }
-E.frame = frame;
+E.frame = frame; E.voice = VOICE;
 window.showAt = t => { frame(t); return 'ok'; };
-window.sheet = async (times, name, cols = 6) => { const cw = 360, ch = 640, sc = document.createElement('canvas'); sc.width = cw * cols; sc.height = ch * Math.ceil(times.length / cols); const s = sc.getContext('2d'); times.forEach((t, i) => { frame(t); s.drawImage(out, (i % cols) * cw, Math.floor(i / cols) * ch, cw, ch); s.fillStyle = '#ff0'; s.font = 'bold 30px sans-serif'; s.fillText(t.toFixed(1) + 's', (i % cols) * cw + 10, Math.floor(i / cols) * ch + 36); }); const b = await new Promise(r => sc.toBlob(r, 'image/jpeg', .82)); await fetch('/frames-demo/' + name, { method: 'PUT', body: b }); return b.size; };
-window.renderRange = async (id, a, b, fps = 30) => { FPSO = fps; const st = document.getElementById('st'); const N = Math.ceil(VDUR * fps); b = Math.min(b, N); for (let i = a; i < b; i++) { frame(i / fps); const bl = await new Promise(r => out.toBlob(r, 'image/jpeg', .92)); await fetch(`/frames-demo/${id}/f${String(i).padStart(4, '0')}.jpg`, { method: 'PUT', body: bl }); st.textContent = `${i + 1}/${N}`; } return `${b}/${N}`; };
+window.sheet = async (times, name, cols = 6) => { await VOICE; const cw = 360, ch = 640, sc = document.createElement('canvas'); sc.width = cw * cols; sc.height = ch * Math.ceil(times.length / cols); const s = sc.getContext('2d'); times.forEach((t, i) => { frame(t); s.drawImage(out, (i % cols) * cw, Math.floor(i / cols) * ch, cw, ch); s.fillStyle = '#ff0'; s.font = 'bold 30px sans-serif'; s.fillText(t.toFixed(1) + 's', (i % cols) * cw + 10, Math.floor(i / cols) * ch + 36); }); const b = await new Promise(r => sc.toBlob(r, 'image/jpeg', .82)); await fetch('/frames-demo/' + name, { method: 'PUT', body: b }); return b.size; };
+window.renderRange = async (id, a, b, fps = 30) => { await VOICE; FPSO = fps; const st = document.getElementById('st'); const N = Math.ceil(VDUR * fps); b = Math.min(b, N); for (let i = a; i < b; i++) { frame(i / fps); const bl = await new Promise(r => out.toBlob(r, 'image/jpeg', .92)); await fetch(`/frames-demo/${id}/f${String(i).padStart(4, '0')}.jpg`, { method: 'PUT', body: bl }); st.textContent = `${i + 1}/${N}`; } return `${b}/${N}`; };
 window.renderAll = id => { window._job = window.renderRange(id, 0, 1e9).then(r => (document.getElementById('st').textContent = 'HECHO ' + r)); return 'started'; };
 window.sfxList = () => JSON.stringify(E.sfx);
