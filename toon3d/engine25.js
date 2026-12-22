@@ -1,6 +1,7 @@
 // Motor 2,5D de @adultoenapuros: personajes 2D (recortes) dentro de escenarios 3D (Three.js)
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { buildSalon, makeDof } from './salon2.js';
 
 const RW = 1080, RH = 1920;
 const out = document.getElementById('c');
@@ -35,9 +36,19 @@ function gradTex(a, b) { const c = document.createElement('canvas'); c.width = 4
 const SETS = { salon: V3(0, 0, 0), oficina: V3(-60, 0, 0), estudio: V3(60, 0, 0) };
 E.SETS = SETS;
 function group(at) { const g = new THREE.Group(); g.position.copy(at); scene.add(g); return g; }
-// salón
-{
-  const g = group(SETS.salon); E.salon = g;
+// colores del sofá: [asiento, respaldo, brazos, cojín 1, cojín 2] (?sofa=x para probar)
+const SOFAS = {
+  azul: ['#3c4a80', '#35427a', '#33407a', '#ffb02e', '#ff6b6b'],
+  mostaza: ['#d9982a', '#cc8b22', '#c4831f', '#4dabf7', '#ff6b6b'],
+  crema: ['#e6dac4', '#dccfb6', '#d4c6ab', '#ffb02e', '#ff6b6b'],
+  salvia: ['#93b38e', '#88a883', '#80a07b', '#ffb02e', '#ff6b6b'],
+};
+const SC = SOFAS[new URLSearchParams(location.search).get('sofa')] || SOFAS.crema; // crema elegido el 21/12/2026 (el azul se perdía con la pared)
+const SALON2 = new URLSearchParams(location.search).get('salon') !== 'viejo'; // decorado mejorado, fijo desde el 22/12/2026 (?salon=viejo para el anterior)
+E.salon = group(SETS.salon);
+if (SALON2) buildSalon(E.salon, { mk, rbox: E.rbox, renderer, sofaCols: SC });
+else { // salón
+  const g = E.salon;
   mk(new THREE.PlaneGeometry(16, 16), mat('#262d5c', .95), [0, 0, 0], [-Math.PI / 2, 0, 0], g);
   for (let i = 0; i < 9; i++) mk(new THREE.BoxGeometry(16, .005, .02), mat('#1d2349'), [0, .003, -3.5 + i * 1.1], [0, 0, 0], g);
   mk(new THREE.PlaneGeometry(16, 9), new THREE.MeshStandardMaterial({ map: gradTex('#161c3a', '#3a4790'), roughness: 1 }), [0, 4.5, -3.6], [0, 0, 0], g);
@@ -45,14 +56,6 @@ function group(at) { const g = new THREE.Group(); g.position.copy(at); scene.add
   mk(new THREE.PlaneGeometry(16, 9), new THREE.MeshStandardMaterial({ map: gradTex('#11163a', '#2c3672'), roughness: 1 }), [4.6, 4.5, 2], [0, -Math.PI / 2, 0], g);
   mk(new THREE.BoxGeometry(16, .18, .08), mat('#1a2046'), [0, .09, -3.55], [0, 0, 0], g);
   mk(new THREE.CylinderGeometry(2.3, 2.3, .03, 64), mat('#1f8f78', .95), [.1, .016, .2], [0, 0, 0], g);
-  // colores del sofá: [asiento, respaldo, brazos, cojín 1, cojín 2] (?sofa=x para probar)
-  const SOFAS = {
-    azul: ['#3c4a80', '#35427a', '#33407a', '#ffb02e', '#ff6b6b'],
-    mostaza: ['#d9982a', '#cc8b22', '#c4831f', '#4dabf7', '#ff6b6b'],
-    crema: ['#e6dac4', '#dccfb6', '#d4c6ab', '#ffb02e', '#ff6b6b'],
-    salvia: ['#93b38e', '#88a883', '#80a07b', '#ffb02e', '#ff6b6b'],
-  };
-  const SC = SOFAS[new URLSearchParams(location.search).get('sofa')] || SOFAS.crema; // crema elegido el 21/12/2026 (el azul se perdía con la pared)
   const sofa = new THREE.Group(); sofa.position.set(-.6, 0, -2.75); g.add(sofa);
   mk(E.rbox(3.6, .55, 1.1, .18), mat(SC[0]), [0, .55, 0], [0, 0, 0], sofa);
   mk(E.rbox(3.6, 1.0, .35, .16), mat(SC[1]), [0, 1.1, -.4], [0, 0, 0], sofa);
@@ -319,7 +322,7 @@ E.dim = (k, a = .45) => { if (k > 0) { ctx.fillStyle = `rgba(6,8,24,${a * k})`; 
 // ---------- fotograma ----------
 let SCRIPT = null; E.start = s => { SCRIPT = s; window.ready = true; frame(s.preview ?? 1); };
 const acc = document.createElement('canvas'); acc.width = RW; acc.height = RH; const actx = acc.getContext('2d');
-let SUBS = 3, FPSO = 30;
+let DOF = null, SUBS = 3, FPSO = 30;
 function render3D(t) {
   scene.traverse(o => { if (o.userData.auto) o.visible = false; });
   for (const c of Object.values(CUTS)) c.mesh.visible = false;
@@ -327,6 +330,7 @@ function render3D(t) {
   for (const c of Object.values(CUTS)) if (c.mesh.visible) c.mesh.rotation.y = Math.atan2(camera.position.x - c.mesh.position.x, camera.position.z - c.mesh.position.z) * .85;
   for (const c of CARDS) if (c.billboard && c.mesh.visible) c.mesh.quaternion.copy(camera.quaternion);
   renderer.render(scene, camera);
+  if (SALON2 && curSet === 'salon') { DOF = DOF || makeDof(renderer, scene, camera, RW, RH); DOF(camera.position.z + 3.6); }
 }
 function frame(t) {
   actx.clearRect(0, 0, RW, RH);
