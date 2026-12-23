@@ -13,9 +13,19 @@ async function loadVoice() { try {
 const env = t => { if (!ENV) return .8; const k = t * EF, i = Math.floor(k); return lerp(ENV[i] || 0, ENV[i + 1] || 0, k - i); };
 // [apertura, anchura]
 const VIS = { a: [1, 1], e: [.68, 1.12], i: [.36, 1.22], o: [.86, .66], u: [.5, .46], m: [0, .9], b: [0, .9], p: [0, .9], f: [.16, 1], v: [.16, 1], l: [.45, 1], r: [.4, .95], s: [.22, 1.12], c: [.3, 1], t: [.3, 1], d: [.32, 1], n: [.3, 1], g: [.4, .9], j: [.4, .9], q: [.35, .7] };
-const LET = (typeof WORDS === 'undefined' ? [] : WORDS).flatMap(([t0, w], i, W) => { const s = w.toLowerCase().replace('ñ', 'n').normalize('NFD').replace(/[^a-z0-9]/g, '').replace(/h/g, '').replace(/qu(?=[ei])/g, 'q'); const L = [...(s || 'a')], end = Math.min(W[i + 1] ? W[i + 1][0] : 1e9, t0 + .1 + L.length * .085), wt = L.map(c => 'aeiou'.includes(c) ? 1.5 : 1), sum = wt.reduce((a, b) => a + b, 0); let acc = 0; return L.map((c, k) => { const a = t0 + (end - t0) * acc / sum; acc += wt[k]; return [a, t0 + (end - t0) * acc / sum, VIS[c] || [.4, 1]]; }); });
-function letterAt(t) { let a = 0, b = LET.length - 1, r = -1; while (a <= b) { const m = (a + b) >> 1; if (LET[m][0] <= t) { r = m; a = m + 1; } else b = m - 1; } return r >= 0 && t < LET[r][1] + .06 ? LET[r][2] : null; }
-function speech(t) { let o = 0, w = 0; const ts = [-.03, 0, .03]; for (const d of ts) { const v = letterAt(t + .02 + d) || [0, 1]; o += v[0] / 3; w += v[1] / 3; } return { open: o * (.25 + .75 * env(t)) * st(.05, .22, env(t)), w, e: env(t) }; }
+// la boca va por golpes de sílaba (mínimo BEAT segundos), no letra a letra: si no, tiembla cuando la voz va rápida
+const BEAT = .2, NUM = { 0: 'cero', 1: 'uno', 2: 'dos', 3: 'tres', 4: 'cuatro', 5: 'cinco', 6: 'seis', 7: 'siete', 8: 'ocho', 9: 'nueve', 10: 'diez', 12: 'doce', 14: 'catorce', 20: 'veinte', 25: 'veinticinco', 30: 'treinta', 40: 'cuarenta', 50: 'cincuenta', 60: 'sesenta', 70: 'setenta', 80: 'ochenta', 90: 'noventa', 100: 'cien' };
+const SYL = (typeof WORDS === 'undefined' ? [] : WORDS).flatMap(([t0, w], i, W) => {
+  let s = w.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, ''); s = NUM[s] || s.replace(/\d/g, d => NUM[d]); s = s.replace(/qu(?=[ei])/g, 'q');
+  const v = s.match(/[aeiouy]+/g) || ['e'], end = Math.min(W[i + 1] ? W[i + 1][0] : 1e9, t0 + .1 + s.length * .085), d = (end - t0) / v.length;
+  return v.map((g, k) => [t0 + d * k, t0 + d * (k + 1), [...g].map(c => VIS[c] || VIS.i).sort((a, b) => b[0] - a[0])[0]]);
+});
+const BEATS = []; for (const [a, b, v] of SYL) { const p = BEATS[BEATS.length - 1]; if (p && a - p[1] < .06 && (p[1] - p[0] < BEAT || b - a < BEAT * .5)) { p[1] = b; if (v[0] > p[2][0]) p[2] = v; } else BEATS.push([a, b, v]); }
+const envS = t => { let s = 0; for (let k = -4; k <= 4; k++) s += env(t + k * .02); return s / 9; }; // volumen suavizado
+function speech(t) {
+  let o = 0, w = 0, n = 0; for (const [a, b, v] of BEATS) { if (a > t + .1) break; if (b < t - .1) continue; const m = (a + b) / 2, h = Math.max(.1, (b - a) / 2) + .035, k = clamp(1 - Math.abs(t + .02 - m) / h), q = k * k * (3 - 2 * k); o = Math.max(o, v[0] * q); w += v[1] * (q + .001); n += q + .001; }
+  const e = envS(t); return { open: o * (.45 + .55 * e) * st(.04, .2, e), w: n ? w / n : 1, e };
+}
 
 // ---------- brazo y mano ----------
 const FW = 11.5;
