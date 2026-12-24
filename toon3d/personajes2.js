@@ -116,6 +116,7 @@ function head(c, o, t, seed = 0, S = null) {
   if (c.mustache) { ell(-18, 44, 22, 10, c.hair, .2); ell(18, 44, 22, 10, c.hair, -.2); }
   // boca
   if (sp && st(.05, .22, sp.e) > .02) mouthTalk(f, sp, o.talk); else { ctx.save(); ctx.translate(0, 64); ctx.scale(1, sq); ctx.translate(0, -64); mouthShape(sp && cur === 'shock' ? 'neutral' : cur); ctx.restore(); }
+  if (c.accesorios) c.accesorios(t, o); // gafas, tupé… siguen a la cabeza
   if (o.sweat) drop(104, -46, 15);
   if (o.tear) { const q = (t * 1.4) % 1; ctx.save(); ctx.globalAlpha *= 1 - q; drop(-40, 34 + q * 70, 9); drop(40, 34 + ((q + .5) % 1) * 70, 9); ctx.restore(); }
 }
@@ -160,6 +161,7 @@ function toon(who, x, y, s, o = {}) {
   if (c.strings) { const w = Math.sin(t * 2.1) * 2; for (const q of [-1, 1]) { ctx.strokeStyle = 'rgba(0,0,0,.18)'; ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(q * 22 + 3, -388); ctx.quadraticCurveTo(q * 23 + 3, -360, q * 26 + w + 3, -328); ctx.stroke(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 6.5; ctx.beginPath(); ctx.moveTo(q * 22, -392); ctx.quadraticCurveTo(q * 23, -360, q * 26 + w, -330); ctx.stroke(); } }
   // cuello con sombra de la barbilla
   const ng = ctx.createLinearGradient(0, -448, 0, -396); ng.addColorStop(0, shade(c.skin, .6)); ng.addColorStop(1, shade(c.skin, .86)); ctx.fillStyle = ng; rrect(-22, -450, 44, 54, 12); ctx.fill();
+  if (c.ropa) c.ropa(t, o); // prenda propia del personaje, debajo de los brazos
   arm(c, -1, o.armL ?? .1, o.bendL ?? 0, o.holdL); arm(c, 1, o.armR ?? .1, o.bendR ?? 0, o.holdR);
   ctx.save(); ctx.translate(0, -530); ctx.rotate(tilt); head(c, o, t, x, S); ctx.restore();
   if (o.front) o.front();

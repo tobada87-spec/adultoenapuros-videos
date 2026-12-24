@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>diseño cripto</title><style>body{margin:0;background:#222}canvas{height:98vh}</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="lib2d.js"></script><script type="module">
+import { usarPersonajes } from './personajes2.js'; usarPersonajes();
+const { poseBro, carta } = await import('./cripto_dibujos.js?v=' + Math.random());
+const g = ctx.createLinearGradient(0, 0, 0, 1920); g.addColorStop(0, '#fff3dc'); g.addColorStop(1, '#ffd8a8'); ctx.fillStyle = g; ctx.fillRect(0, 0, 1080, 1920);
+text('EL CRYPTO BRO', 540, 70, 60, '#2b2f45', { weight: 900 });
+toon('criptobro', 272, 880, .98, { t: 1, ...poseBro() }); toon('criptobro', 808, 880, .98, { t: 3, ...poseBro(true) });
+text('«¡Solo sube, hermano!»', 285, 945, 36, '#2f9e44'); text('«Eh… ¡está de rebajas!»', 795, 945, 36, '#e03131');
+text('LA CARTA: «KIIROI USAGI»', 540, 1050, 54, '#2b2f45', { weight: 900 });
+carta(345, 1470, .86, { t: .9, rot: -.03 }); carta(850, 1285, .4, { back: true, rot: .06 }); carta(850, 1690, .4, { old: true, rot: -.05 });
+text('Por detrás', 850, 1485, 28, '#5c5f77'); text('Cuando pasa de moda', 850, 1885, 28, '#5c5f77');
+cv.toBlob(async b => { await fetch('/frames-demo/f9901.jpg', { method: 'PUT', body: b }); document.title = 'LISTO'; }, 'image/jpeg', .93);
+</script></body></html>
